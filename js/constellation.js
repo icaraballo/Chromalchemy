@@ -88,8 +88,9 @@ function drawStars(){const W=st.W,H=st.H;
    descubrir un color, al reiniciar o al cambiar el tamaño: no en cada fotograma. Ese lienzo lleva
    también el color de fondo, así que pintarlo sustituye al relleno del fondo en vez de sumar otra
    pasada de pantalla entera (con 246 bolas y la CPU ×4 bajaba de 59 a 51 imágenes por segundo), y
-   va a media resolución: son degradados, no se nota. Con zoom, el mundo sigue cubriendo la
-   pantalla entera (clampCam), así que el fondo nunca queda al aire. */
+   va a media resolución: son degradados, no se nota. Con zoom ≥ 1 el mundo cubre la pantalla
+   entera (clampCam), pero desde la v1.23 se puede alejar hasta 0,5 y sacar el mapa: la parte de
+   pantalla que el mundo no cubre la rellena fondoFuera() (CB-14, v1.30), y sólo esa. */
 const FAM_TOTAL={};for(const d of DATA)FAM_TOTAL[d.fam]=(FAM_TOTAL[d.fam]||0)+1;
 const NEB_R=[.13,.46], NEB_A=[.07,.3];   // radio (× el lado corto) e intensidad en el centro, de poco a la familia entera
 const aHex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
@@ -108,6 +109,16 @@ export function dibujarNebulosas(c){const W=st.W,H=st.H;
   const x=W/2+Math.cos(a)*R*rf,y=H/2+Math.sin(a)*R*rf,r=lado*(NEB_R[0]+(NEB_R[1]-NEB_R[0])*f),al=NEB_A[0]+(NEB_A[1]-NEB_A[0])*f;
   const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(hex,al));g.addColorStop(.45,rgba(hex,al*.45));g.addColorStop(1,rgba(hex,0));
   c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}}
+// Las franjas de pantalla que el mundo no cubre al alejar (hasta cuatro), del color de fondo: el
+// lienzo no se borra entre fotogramas, así que sin esto ahí quedaban estelas (CB-14). Solapan 1 px
+// con el borde del mundo para no dejar una línea sin borrar. Con zoom ≥ 1 no pinta nada.
+function fondoFuera(){const W=st.W,H=st.H,l=cam.x,t=cam.y,r=cam.x+W*cam.z,b=cam.y+H*cam.z;
+ if(l<=0&&t<=0&&r>=W&&b>=H)return;
+ ctx.fillStyle='#06070d';
+ if(l>0)ctx.fillRect(0,0,l+1,H);
+ if(r<W)ctx.fillRect(r-1,0,W-r+1,H);
+ if(t>0)ctx.fillRect(0,0,W,t+1);
+ if(b<H)ctx.fillRect(0,b-1,W,H-b+1);}
 function drawNebulas(){const k=st.ver+':'+st.W+'x'+st.H;
  if(k!==nebClave){nebClave=k;pintarNebulosas();}
  ctx.drawImage(neb,0,0,st.W,st.H);}
@@ -152,7 +163,9 @@ function drawLabels(){const S=st.S,k=1/cam.z,hueco=Math.sqrt(st.W*st.H/Math.max(
  for(const n of nodes.values()){const sc=birthScale(n);if(sc<.6)continue;const on=st.selected===n.id||st.hover===n||st.pistaIngr.includes(n.id);if(!showAll&&!on)continue;
   const[x,y]=nodePos(n);ctx.fillStyle=on?'rgba(244,242,250,.95)':'rgba(220,216,236,.58)';ctx.fillText(BY[n.id].name,x,y+n.r*sc*rz()+7*S*k+(st.pistaIngr.includes(n.id)?12*S*rz():0));}}
 export function draw(){const mundo=()=>ctx.setTransform(st.DPR*cam.z,0,0,st.DPR*cam.z,st.DPR*cam.x,st.DPR*cam.y);
- // El fondo y las nebulosas, con la cámara; las estrellas no se mueven; lo demás, con la cámara.
+ // El fondo que el mundo no cubre, en la pantalla; el fondo y las nebulosas, con la cámara; las
+ // estrellas no se mueven; lo demás, con la cámara.
+ ctx.setTransform(st.DPR,0,0,st.DPR,0,0);fondoFuera();
  mundo();drawNebulas();ctx.setTransform(st.DPR,0,0,st.DPR,0,0);drawStars();
  mundo();drawLinks();
  for(const n of nodes.values())drawNode(n);
