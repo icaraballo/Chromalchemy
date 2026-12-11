@@ -45,6 +45,17 @@ a{color:var(--accent)}
 .pal-list{overflow-y:auto;padding:0 8px 18px;min-height:0}
 /* El tirador, el contador y la tira son de la hoja del móvil (T-10): en el ordenador, ocultos. */
 .pal-head .grab,.pal-got,.pal-left,.strip{display:none}
+/* Plegar la paleta lateral (v1.32, sheet.js): la pestaña sólo sale en tablet y ordenador. Plegada, la
+   columna mide 0 y la pestaña (dentro de la constelación) queda en su borde izquierdo. */
+.pal-tab{display:none;position:absolute;left:0;top:50%;transform:translateY(-50%);z-index:6;width:26px;height:68px;padding:0;border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;background:var(--panel-solid);cursor:pointer;opacity:.85}
+.pal-tab:hover{opacity:1}
+.pal-tab::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -2px;border-left:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
+.app.pal-oculta .pal-tab::after{margin-left:-6px;transform:rotate(-135deg)}
+@media (min-width:761px){
+  .pal-tab{display:block}
+  .app.pal-oculta{grid-template-columns:0 minmax(0,1fr)}
+  .app.pal-oculta .palette{visibility:hidden;overflow:hidden;border-right:0}
+}
 .fam{border-bottom:1px solid var(--line)}
 .fam-h{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:10px 8px;cursor:pointer;text-align:left}
 .fam-h .chev{width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:transform .2s;flex:0 0 auto}

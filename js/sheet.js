@@ -4,7 +4,9 @@
    a media altura (la paleta por familias). Se arrastra sólo desde la cabecera, para no chocar
    con los gestos de la constelación; un toque la abre o la cierra; al soltar se queda en la
    posición más cercana. Recuerda dónde la dejaste; la primera vez, plegada.
-   En el ordenador no hace nada: la paleta sigue en su columna. Las medidas están en el CSS. */
+   En tablet y ordenador la paleta sigue en su columna, y desde la v1.32 se puede plegar hacia la izquierda
+   con la pestañita de su borde (y volver a sacar con la misma, que queda en el borde de la constelación);
+   se recuerda aparte. Las medidas están en el CSS. */
 import {clamp,$} from './utils.js';
 
 const pal=document.querySelector('.palette'), head=$('palHead'), stage=$('stage');
@@ -41,3 +43,14 @@ head.addEventListener('keydown',e=>{if(movil.matches&&(e.key==='Enter'||e.key===
 
 // Al cargar, sin animación: la hoja aparece ya donde se dejó.
 pal.classList.add('moving');poner(abierta,false);requestAnimationFrame(()=>requestAnimationFrame(()=>pal.classList.remove('moving')));
+
+// Plegar la paleta lateral (v1.32): en tablet y ordenador sale una pestaña en el borde; plegada, la
+// constelación ocupa todo el ancho y la pestaña queda en el borde izquierdo para volver a sacarla.
+const tab=$('palTab'),app=document.querySelector('.app'),CLAVE_LAT='chromalchemy-lateral';
+let oculta=false;
+try{oculta=localStorage.getItem(CLAVE_LAT)==='plegada';}catch{}
+function lateral(o,guardar){oculta=o;app.classList.toggle('pal-oculta',o);
+ tab.setAttribute('aria-expanded',String(!o));tab.setAttribute('aria-label',o?'Sacar la paleta':'Plegar la paleta');
+ if(guardar)try{localStorage.setItem(CLAVE_LAT,o?'plegada':'sacada');}catch{}}
+tab.onclick=()=>lateral(!oculta,true);
+lateral(oculta,false);
