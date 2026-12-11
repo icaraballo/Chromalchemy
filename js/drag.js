@@ -21,7 +21,7 @@ import {openLore,closeLore} from './lore.js';
 import {alCoger} from './gesto.js';
 import {mix} from './game.js';
 import {toast} from './ui.js';
-import {vibrar} from './vibra.js';
+import {vibrarCoger} from './vibra.js';
 import {rgba,lighten,darken,clamp,$} from './utils.js';
 
 const ghost=$('ghost');
@@ -52,14 +52,14 @@ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)r
  if(dedos.size>2)return;
  const p=local(e),n=hit(p.x,p.y);
  if(n){const d=st.drag={id:n.id,from:'node',pid:e.pointerId,sx:e.clientX,sy:e.clientY,type:e.pointerType,started:false,cogida:0,dx:n.x-p.x,dy:n.y-p.y};
-  clearTimeout(reloj);reloj=setTimeout(()=>{if(st.drag!==d||st.mueve)return;d.cogida=st.now;alCoger();vibrar(VIBRA);},MANTENER);}
+  clearTimeout(reloj);reloj=setTimeout(()=>{if(st.drag!==d||st.mueve)return;d.cogida=st.now;alCoger();vibrarCoger();},MANTENER);}
  else fondo={pid:e.pointerId,sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,movido:false};});
 cv.addEventListener('contextmenu',e=>e.preventDefault()); // mantener pulsado no saca el menú del navegador
 cv.addEventListener('wheel',e=>{e.preventDefault();const s=scr(e);zoomTo(vista()*Math.exp(-e.deltaY*.0015),toWorld(s.x,s.y),s.x,s.y);},{passive:false});
 
 function startDrag(){const drag=st.drag;drag.started=true;document.body.classList.add('dragging');
  const hex=BY[drag.id].hex;ghost.style.background=`radial-gradient(circle at 34% 30%, ${lighten(hex,.55)}, ${hex} 55%, ${darken(hex,.4)})`;ghost.style.boxShadow=`0 0 26px ${rgba(hex,.8)}`;ghost.hidden=false;
- if(drag.from==='pal'){plegar();alCoger();}} // en el móvil la hoja se baja, para ver dónde se suelta
+ if(drag.from==='pal'){plegar();alCoger();vibrarCoger();}} // en el móvil la hoja se baja, para ver dónde se suelta
 window.addEventListener('pointermove',e=>{
  if(dedos.has(e.pointerId)){dedos.set(e.pointerId,scr(e));
   if(pellizco&&dedos.size>=2){const[a,b]=[...dedos.values()];zoomTo(pellizco.z*Math.hypot(a.x-b.x,a.y-b.y)/pellizco.d,pellizco.w,(a.x+b.x)/2,(a.y+b.y)/2);return;}}

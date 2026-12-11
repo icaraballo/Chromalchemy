@@ -6,6 +6,7 @@ import {renderPalette,updateProgress} from './palette.js';
 import {openLore} from './lore.js';
 import {toast,hint,logro,logroGama,logroLeyendas} from './ui.js';
 import {alMezclar} from './pistas.js';
+import {vibrarNuevo} from './vibra.js';
 import {TAU,esc} from './utils.js';
 
 export function mix(aId,bId){const tgt=nodes.get(bId);if(!tgt)return;
@@ -19,7 +20,7 @@ function discover(id,x,y,a,b){const col=BY[id].hex;
  burst(x,y,[BY[a].hex,BY[b].hex,col,col],col);chispa(id,a,b);
  st.lastNew=id;openFams.add(BY[id].fam);renderPalette();updateProgress();if(st.selected)openLore(st.selected);
  hint.hidden=true;
- comprobarLogro(BY[id].fam);comprobarGama(BY[id]);alMezclar(true);guardar();
+ comprobarLogro(BY[id].fam);comprobarGama(BY[id]);alMezclar(true);vibrarNuevo();guardar();
  if(order.length===DATA.length)toast(`<span class="dot" style="background:conic-gradient(#D7263D,#F5C518,#2E9E4A,#2262D6,#9B4FB0,#D7263D)"></span><span><small>Gama completa</small><em>Has descubierto los ${DATA.length} colores</em></span>`);
  else toast(`<span class="dot" style="background:${col};box-shadow:0 0 14px ${col}"></span><span><small>Nuevo color</small><em>${esc(BY[id].name)}</em></span>`,id,'Leer su historia');}
 // El 25, 50 y 75 % de la gama (el 100 % ya tiene su aviso, «Gama completa») y todas las

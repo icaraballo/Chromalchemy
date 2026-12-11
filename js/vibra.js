@@ -12,10 +12,17 @@ export const puede=!!Haptics||(typeof navigator.vibrate==='function'&&matchMedia
 let activa=true;
 try{activa=localStorage.getItem(CLAVE)!=='no';}catch{}
 
-export function vibrar(ms){if(!puede||!activa)return;
- try{if(Haptics)Haptics.vibrate({duration:ms}).catch(()=>{});else navigator.vibrate(ms);}catch{}}
+// Tres vibraciones (v1.31). En la app: impacto fuerte (60 ms a tope: 35 ms apenas se notaba en
+// algunos móviles) y, para un color nuevo, el patrón «éxito» (dos pulsos). Si el plugin falla,
+// se prueba navigator.vibrate del WebView antes de rendirse.
+const web=p=>{try{if(typeof navigator.vibrate==='function')navigator.vibrate(p);}catch{}};
+function lanzar(nativa,patron){if(!puede||!activa)return;
+ try{if(Haptics)nativa().catch(()=>web(patron));else web(patron);}catch{web(patron);}}
+const fuerte=()=>Haptics.impact({style:'HEAVY'});
+export const vibrarCoger=()=>lanzar(fuerte,60);
+export const vibrarNuevo=()=>lanzar(()=>Haptics.notification({type:'SUCCESS'}),[30,60,30]);
 
 const fila=$('ajVibraFila'),btn=$('ajVibra');
 function pintar(){btn.setAttribute('aria-checked',String(activa));}
 if(fila&&puede){fila.hidden=false;pintar();
- btn.onclick=()=>{activa=!activa;try{localStorage.setItem(CLAVE,activa?'si':'no');}catch{}pintar();if(activa)vibrar(35);};}  // al encenderla, una vibración para notarla
+ btn.onclick=()=>{activa=!activa;try{localStorage.setItem(CLAVE,activa?'si':'no');}catch{}pintar();if(activa)vibrarCoger();};}  // al encenderla, una vibración para notarla
