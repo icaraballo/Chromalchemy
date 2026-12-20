@@ -1,6 +1,7 @@
 /* ---------- Constelación: simulación de fuerzas y dibujo en canvas ---------- */
 import {DATA,BY,KIDS} from './data.js';
 import {st,nodes,order,pending,ahora} from './state.js';
+import {nivelAyuda} from './posibles.js';
 import {cam,clampCam} from './camera.js';
 import {drawGesto} from './gesto.js';
 import {rgb,rgba,lighten,lum,TAU,clamp,elastic,easeOut,reduce,$} from './utils.js';
@@ -8,7 +9,7 @@ import {rgb,rgba,lighten,lum,TAU,clamp,elastic,easeOut,reduce,$} from './utils.j
 const stage=$('stage');
 export const cv=$('cv'), ctx=cv.getContext('2d');
 
-export function resize(){const r=stage.getBoundingClientRect(),w0=st.W,h0=st.H;st.W=r.width;st.H=r.height;st.DPR=Math.min(2,window.devicePixelRatio||1);
+export function resize(){const r=stage.getBoundingClientRect(),w0=st.W,h0=st.H;st.W=r.width;st.H=r.height;st.DPR=Math.min(3,window.devicePixelRatio||1);
  if(w0>0&&h0>0&&st.W>0&&st.H>0&&(st.W!==w0||st.H!==h0)){const kx=st.W/w0,ky=st.H/h0;for(const n of nodes.values())if(!n.fija){n.x*=kx;n.y*=ky;}}
  cv.width=Math.round(st.W*st.DPR);cv.height=Math.round(st.H*st.DPR);cv.style.width=st.W+'px';cv.style.height=st.H+'px';
  st.S=clamp(Math.min(st.W,st.H)/680,.6,1.1);clampCam();}
@@ -134,14 +135,20 @@ function drawLinks(){const {selected,hover}=st;ctx.globalCompositeOperation='lig
 const nodePos=n=>[n.x+(n.shake?Math.sin(st.now*55)*n.shake*7*st.S:0),n.y];
 // Las bolas con alguna mezcla posible ahora (T-16) laten el doble de amplio y con el halo algo
 // más vivo: sutil, para quien se fije. Con «reducir movimiento», sólo el halo.
+// La ayuda al atascarte (T-24, v1.34): nivel suavizado 0..1 (nivelAyuda), lo mueve draw().
+let ayuda=0,tAyuda=0;
 function drawNode(n){const sc=birthScale(n)*rz();if(sc<=0)return;const hex=BY[n.id].hex,[x,y]=nodePos(n),vivo=ahora().colores.has(n.id),ag=agarre(n);
- const r=n.r*sc*(reduce?1:1+(vivo?.07:.035)*Math.sin(st.now*1.8+n.ph))*(1+n.pulse*.35)*(ag?ag.esc:1);const dark=lum(hex)<.16,h=(vivo?1.4:1)*(ag?ag.brillo:1),hr=r*3.4*(ag?ag.brillo:1);
+ ctx.globalAlpha=vivo?1:1-ayuda*.5;
+ const r=n.r*sc*(reduce?1:1+(vivo?.07+ayuda*.17:.035)*Math.sin(st.now*(1.8+(vivo?ayuda*1.8:0))+n.ph))*(1+n.pulse*.35)*(ag?ag.esc:1);const dark=lum(hex)<.16,h=(vivo?1.4+ayuda*1.7:1)*(ag?ag.brillo:1),hr=r*3.4*(ag?ag.brillo:1);
  ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,r*.2,x,y,hr);
  const hc=dark?'#8c8aa8':hex;g.addColorStop(0,rgba(hc,(dark?.3:.55)*h));g.addColorStop(.35,rgba(hc,(dark?.1:.17)*h));g.addColorStop(1,rgba(hc,0));ctx.fillStyle=g;circle(x,y,hr);ctx.fill();
  ctx.globalCompositeOperation='source-over';
  const c=ctx.createRadialGradient(x-r*.25,y-r*.25,0,x,y,r);c.addColorStop(0,lighten(hex,dark?.25:.62));c.addColorStop(.55,hex);c.addColorStop(1,hex);ctx.fillStyle=c;circle(x,y,r);ctx.fill();
  if(dark){ctx.strokeStyle='rgba(220,218,240,.35)';ctx.lineWidth=1;circle(x,y,r);ctx.stroke();}
- if(!pending(n.id).length&&KIDS[n.id].length&&sc>=1){ctx.strokeStyle=rgba(hex,.35);ctx.lineWidth=1;ctx.setLineDash([2,4]);circle(x,y,r+4*st.S*rz());ctx.stroke();ctx.setLineDash([]);}}
+ if(!pending(n.id).length&&KIDS[n.id].length&&sc>=1){ctx.strokeStyle=rgba(hex,.35);ctx.lineWidth=1;ctx.setLineDash([2,4]);circle(x,y,r+4*st.S*rz());ctx.stroke();ctx.setLineDash([]);}
+ // Con la ayuda encendida, un aro que se abre en cada bola con mezcla posible (quieto con «reducir movimiento»).
+ if(vivo&&ayuda>.03){const f=reduce?0:(st.now*.85+n.ph/TAU)%1;ctx.strokeStyle=`rgba(201,190,255,${reduce?ayuda*.7:(1-f)*ayuda*.85})`;ctx.lineWidth=1.4/Math.sqrt(cam.z);circle(x,y,r*(reduce?1.6:1.5+1.3*f));ctx.stroke();}
+ ctx.globalAlpha=1;}
 function drawRings(){const {selected,hover,drag,S}=st;
  // La bola cogida para mezclar (mantener pulsado 0,5 s, T-17): un aro discontinuo que gira mientras
  // se tiene y, al cogerla, una onda de su color que se abre (v1.22, ver agarre()).
@@ -162,7 +169,8 @@ function drawLabels(){const S=st.S,k=1/cam.z,hueco=Math.sqrt(st.W*st.H/Math.max(
  ctx.font=`500 ${Math.round(11.5*Math.max(S,.9))*k}px Karla, system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='top';
  for(const n of nodes.values()){const sc=birthScale(n);if(sc<.6)continue;const on=st.selected===n.id||st.hover===n||st.pistaIngr.includes(n.id);if(!showAll&&!on)continue;
   const[x,y]=nodePos(n);ctx.fillStyle=on?'rgba(244,242,250,.95)':'rgba(220,216,236,.58)';ctx.fillText(BY[n.id].name,x,y+n.r*sc*rz()+7*S*k+(st.pistaIngr.includes(n.id)?12*S*rz():0));}}
-export function draw(){const mundo=()=>ctx.setTransform(st.DPR*cam.z,0,0,st.DPR*cam.z,st.DPR*cam.x,st.DPR*cam.y);
+export function draw(){const dtA=Math.min(.05,Math.max(0,st.now-tAyuda));tAyuda=st.now;ayuda+=(nivelAyuda(st.fallos,order.length)-ayuda)*Math.min(1,dtA*3.2);
+ const mundo=()=>ctx.setTransform(st.DPR*cam.z,0,0,st.DPR*cam.z,st.DPR*cam.x,st.DPR*cam.y);
  // El fondo que el mundo no cubre, en la pantalla; el fondo y las nebulosas, con la cámara; las
  // estrellas no se mueven; lo demás, con la cámara.
  ctx.setTransform(st.DPR,0,0,st.DPR,0,0);fondoFuera();

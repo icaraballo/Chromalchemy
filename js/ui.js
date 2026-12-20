@@ -61,7 +61,7 @@ logroEl.onclick=e=>{const op=e.target.closest('[data-l="op"]');clearTimeout(logr
 
 /* ---------- Partida nueva: los cinco básicos en pentágono ----------
    La explicación la da el gesto guiado, que arranca portada.js al empezar. */
-export function reset(){quitarGesto();resetCam();st.revelado=false;st.mueve=null;st.pista=null;st.pistasUsadas=0;st.pistasGastadas=0;nodes.clear();order.length=0;logros.clear();st.effects=[];st.selected=null;st.hover=null;closeLore();toastEl.hidden=true;quitarLogros();openFams.clear();
+export function reset(){quitarGesto();resetCam();st.revelado=false;st.mueve=null;st.pista=null;st.pistasUsadas=0;st.pistasGastadas=0;st.fallos=0;nodes.clear();order.length=0;logros.clear();st.effects=[];st.selected=null;st.hover=null;closeLore();toastEl.hidden=true;quitarLogros();openFams.clear();
  BASICS.forEach((id,i)=>{const a=-Math.PI/2+i*TAU/5;addNode(id,st.W/2+Math.cos(a)*120*st.S,st.H/2+Math.sin(a)*120*st.S,i*.09);openFams.add(BY[id].fam);});
  renderPalette();updateProgress();hint.hidden=true;novedadVista();guardar();dispatchEvent(new Event('pistas'));}
 // «Reiniciar» pregunta con la hoja de «¿Empezar de cero?» (portada.js, v1.17).

@@ -52,3 +52,11 @@ export function crear(DATA){
   const limpio=g.order.length===orden.length&&g.order.every((id,i)=>id===orden[i])&&(g.pistas===undefined||g.pistas===pistas)&&(g.gastadas===undefined||g.gastadas===gastadas);
   return{order:orden,fijas,logros,pistas,gastadas,pista,limpio};}
  return{posible,mezclas,famPosible,cadena,gen,reconstruir};}
+
+/* Ayuda al atascarte (T-24, v1.34): cuánto se encienden las bolas con alguna mezcla posible, de 0 a 1.
+   Dos cosas, la mayor de las dos: la que sube con los fallos seguidos (a partir de `umbral`, un tercio
+   más con cada fallo, a pleno con umbral+2) y un latido fijo suave que crece con la partida (desde 40
+   colores, hasta el 45 % hacia los 200). Acertar una mezcla pone los fallos a cero. */
+export function nivelAyuda(fallos,descubiertos,umbral=5){
+ const k=v=>Math.max(0,Math.min(1,v));
+ return Math.max(k((fallos-umbral+1)/3),k((descubiertos-40)/160)*.45);}

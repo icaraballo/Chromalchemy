@@ -83,7 +83,8 @@ function mas(){const p=st.pista;if(!p||p.paso>=3)return;
 function quitar(){st.pista=null;abierta=false;guardar();pintar();}
 
 // Lo llama la mezcla: un fallo suma; un color nuevo pone a cero y, si era el de la pista, la cierra.
-export function alMezclar(nuevo){if(!nuevo){fallos++;pintar();return;}
+export function alMezclar(nuevo){if(!nuevo){fallos++;st.fallos++;pintar();return;}
+ st.fallos=0;
  fallos=0;if(st.pista&&nodes.has(st.pista.id)){st.pista=null;abierta=false;}pintar();}
 
 btn.onclick=()=>pedir();

@@ -16,6 +16,7 @@ export const st={
  mueve:null,                 // bola que se está moviendo a mano: {id, pid, x, y} (T-17)
  lastNew:null,               // último color descubierto (anima su entrada en la paleta)
  pista:null,                 // la pista en curso: {id, paso 1-3} (pistas.js)
+ fallos:0,                 // mezclas seguidas que no dieron nada: sube la ayuda de las bolas (nivelAyuda, v1.34)
  pistasGastadas:0,        // pistas ganadas ya gastadas en «Otra pista» (v1.33; pistas.js)
  pistasUsadas:0,             // cuántas pistas se han pedido en la partida (se envía al opinar)
  pistaIngr:[],               // los ingredientes que la pista deja ver (los ilumina la constelación)
