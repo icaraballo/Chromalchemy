@@ -24,48 +24,48 @@
 <!-- Tipografías desde el repo (v1.16): nada sale a Google al jugar. Se adelantan las dos que se ven al abrir. -->
 <link rel="preload" href="fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fuentes.css?v=1.32">
-<link rel="stylesheet" href="css/styles.css?v=1.32">
+<link rel="stylesheet" href="css/fuentes.css?v=1.33">
+<link rel="stylesheet" href="css/styles.css?v=1.33">
 <!-- Versión en la dirección de cada archivo: GitHub Pages los deja en caché hasta 10 min y,
      sin esto, el navegador podría mezclar módulos de dos versiones. tools/version.sh la cambia. -->
 <script type="importmap">
 {"imports": {
-  "./js/atras.js": "./js/atras.js?v=1.32",
-  "./js/camera.js": "./js/camera.js?v=1.32",
-  "./js/constellation.js": "./js/constellation.js?v=1.32",
-  "./js/data.js": "./js/data.js?v=1.32",
-  "./js/drag.js": "./js/drag.js?v=1.32",
-  "./js/effects.js": "./js/effects.js?v=1.32",
-  "./js/game.js": "./js/game.js?v=1.32",
-  "./js/gesto.js": "./js/gesto.js?v=1.32",
-  "./js/lore.js": "./js/lore.js?v=1.32",
-  "./js/main.js": "./js/main.js?v=1.32",
-  "./js/opinion.js": "./js/opinion.js?v=1.32",
-  "./js/palette.js": "./js/palette.js?v=1.32",
-  "./js/pistas.js": "./js/pistas.js?v=1.32",
-  "./js/portada.js": "./js/portada.js?v=1.32",
-  "./js/poster.js": "./js/poster.js?v=1.32",
-  "./js/posibles.js": "./js/posibles.js?v=1.32",
-  "./js/privacidad.js": "./js/privacidad.js?v=1.32",
-  "./js/sheet.js": "./js/sheet.js?v=1.32",
-  "./js/state.js": "./js/state.js?v=1.32",
-  "./js/ui.js": "./js/ui.js?v=1.32",
-  "./js/utils.js": "./js/utils.js?v=1.32",
-  "./js/ajustes.js": "./js/ajustes.js?v=1.32",
-  "./js/vibra.js": "./js/vibra.js?v=1.32",
-  "./js/wheel.js": "./js/wheel.js?v=1.32"
+  "./js/atras.js": "./js/atras.js?v=1.33",
+  "./js/camera.js": "./js/camera.js?v=1.33",
+  "./js/constellation.js": "./js/constellation.js?v=1.33",
+  "./js/data.js": "./js/data.js?v=1.33",
+  "./js/drag.js": "./js/drag.js?v=1.33",
+  "./js/effects.js": "./js/effects.js?v=1.33",
+  "./js/game.js": "./js/game.js?v=1.33",
+  "./js/gesto.js": "./js/gesto.js?v=1.33",
+  "./js/lore.js": "./js/lore.js?v=1.33",
+  "./js/main.js": "./js/main.js?v=1.33",
+  "./js/opinion.js": "./js/opinion.js?v=1.33",
+  "./js/palette.js": "./js/palette.js?v=1.33",
+  "./js/pistas.js": "./js/pistas.js?v=1.33",
+  "./js/portada.js": "./js/portada.js?v=1.33",
+  "./js/poster.js": "./js/poster.js?v=1.33",
+  "./js/posibles.js": "./js/posibles.js?v=1.33",
+  "./js/privacidad.js": "./js/privacidad.js?v=1.33",
+  "./js/sheet.js": "./js/sheet.js?v=1.33",
+  "./js/state.js": "./js/state.js?v=1.33",
+  "./js/ui.js": "./js/ui.js?v=1.33",
+  "./js/utils.js": "./js/utils.js?v=1.33",
+  "./js/ajustes.js": "./js/ajustes.js?v=1.33",
+  "./js/vibra.js": "./js/vibra.js?v=1.33",
+  "./js/wheel.js": "./js/wheel.js?v=1.33"
 }}
 </script>
-<script type="module" src="js/main.js?v=1.32"></script>
+<script type="module" src="js/main.js?v=1.33"></script>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><h1>Chrom<i>alchemy</i></h1><span class="tag">v1.32</span><span class="brand-sep" aria-hidden="true">·</span><button type="button" class="enlace-priv" id="privacidadBtn">Privacidad</button></div>
+    <div class="brand"><h1>Chrom<i>alchemy</i></h1><span class="tag">v1.33</span><span class="brand-sep" aria-hidden="true">·</span><button type="button" class="enlace-priv" id="privacidadBtn">Privacidad</button></div>
     <div class="progress"><div class="count"><b id="cnt">5</b> / <span id="tot">246</span></div><div class="bar" id="bar"></div></div>
     <div class="tools">
       <button type="button" class="wheel-btn" id="openWheel"><i></i>Gama</button>
-      <button type="button" class="pista-btn" id="pistaBtn"><i>?</i>Pista</button>
+      <button type="button" class="pista-btn" id="pistaBtn"><i>?</i>Pista<b class="npist" id="pistaN" aria-label="Pistas disponibles"></b></button>
       <button type="button" class="opinar-btn" id="opinarBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg>Opinar</button>
       <button type="button" class="ajustes-btn" id="ajustesBtn" aria-label="Ajustes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.4" fill="#14131e"/><circle cx="15.5" cy="12" r="2.4" fill="#14131e"/><circle cx="7.5" cy="18" r="2.4" fill="#14131e"/></svg><span>Ajustes</span></button>
       <button type="button" id="reset">Reiniciar</button>
@@ -95,6 +95,7 @@
     <div class="logro" id="logro" role="status" hidden></div>
     <section class="lore" id="lore" hidden aria-live="polite">
       <button type="button" class="x" id="loreClose" aria-label="Cerrar ficha">×</button>
+      <div class="lore-scroll" id="loreScroll">
       <!-- La ficha como «libro de pigmentos» (T-20, v1.18): la muestra pegada, el número, el nombre en cursiva,
            la receta, el porqué del nombre como cita, la historia con capital y las fuentes como notas al pie. -->
       <div class="lore-top">
@@ -108,6 +109,7 @@
       <div id="lNota"></div>
       <div class="pend" id="lPend"></div>
       <ol class="src" id="lSrc" aria-label="Fuentes"></ol>
+      </div>
     </section>
     <section class="wheel" id="wheel" hidden>
       <div class="wheel-card">

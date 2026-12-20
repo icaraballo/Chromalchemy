@@ -12,10 +12,19 @@
 import {DATA,BY,gen} from './data.js';
 import {st,nodes,openFams,guardar,posible,cadena} from './state.js';
 import {renderPalette} from './palette.js';
+import {closeLore} from './lore.js';
 import {toast,hint} from './ui.js';
 import {esc,$} from './utils.js';
 
 const FALLOS=8;
+/* Pistas ganadas (v1.33): 1 por cada POR colores descubiertos. El acertijo es gratis; «Otra pista»
+   (un ingrediente, luego los dos) gasta 1. Se calcula con los colores, así que las partidas de
+   antes arrancan con las que ya les tocan; sólo se guarda cuántas se han gastado. */
+export const POR=8;
+export const disponibles=()=>Math.max(0,Math.floor(nodes.size/POR)-st.pistasGastadas);
+export const ganaPista=()=>nodes.size%POR===0;
+const proxima=()=>(Math.floor(nodes.size/POR)+1)*POR;
+const avisoSin=()=>`Sin pistas. La próxima, al llegar a ${proxima()} colores.`;
 const UNO={rojos:'un rojo',rosas:'un rosa',naranjas:'un naranja',amarillos:'un amarillo',verdes:'un verde',azules:'un azul',violetas:'un violeta',marrones:'un marrón',blancos:'un blanco',grises:'un gris',negros:'un negro'};
 const btn=$('pistaBtn'), card=$('pCard'), pill=$('pPill');
 let fallos=0, abierta=false; // abierta: la tarjeta del acertijo a la vista (si no, la pastilla)
@@ -37,14 +46,15 @@ function aun(){const p=st.pista,c=p&&p.desde&&cadena(p.desde);if(!c||c.t!==p.id)
 function iluminar(){const id=st.pista&&st.pista.id;for(const s of document.querySelectorAll('.slot'))s.classList.toggle('ilum',s.dataset.id===id);}
 
 const puntos=n=>`<span class="dots" aria-label="Pista ${n} de 3">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
-export function pintar(){const p=st.pista;btn.classList.toggle('brilla',fallos>=FALLOS&&!p);st.pistaIngr=ingredientes();iluminar();
+export function pintar(){const p=st.pista,n=disponibles(),sin=n<1?' sin':'';const nb=$('pistaN');nb.textContent=n;nb.classList.toggle('cero',n<1);
+ btn.classList.toggle('brilla',fallos>=FALLOS&&!p);st.pistaIngr=ingredientes();iluminar();
  if(!p){card.hidden=pill.hidden=true;return;}
  const d=BY[p.id],[a,b]=d.p.map(x=>`<b>${esc(BY[x].name)}</b>`);
  if(p.paso===1&&abierta){pill.hidden=true;card.hidden=false;
-  card.innerHTML=`<button type="button" class="x" data-p="cerrar" aria-label="Quitar la pista">×</button><div class="eb"><span>Pista · ${UNO[d.fam]}</span>${puntos(1)}</div>${aun()?`<p class="aun">${aun()}</p>`:''}<p>${acertijo(d)}</p><div class="row"><button type="button" class="luego" data-p="luego">Lo intento</button><button type="button" class="mas" data-p="mas">Otra pista</button></div>`;return;}
+  card.innerHTML=`<button type="button" class="x" data-p="cerrar" aria-label="Quitar la pista">×</button><div class="eb"><span>Pista · ${UNO[d.fam]}</span>${puntos(1)}</div>${aun()?`<p class="aun">${aun()}</p>`:''}<p>${acertijo(d)}</p><p class="coste">${n?`Otra pista (el ingrediente) gasta 1 de tus ${n}.`:avisoSin()}</p><div class="row"><button type="button" class="luego" data-p="luego">Lo intento</button><button type="button" class="mas${sin}" data-p="mas">Otra pista</button></div>`;return;}
  card.hidden=true;pill.hidden=false;
  const txt=p.paso===1?`<button type="button" class="ver" data-p="ver">Pista · ${UNO[d.fam]}</button>`:p.paso===2?`<span>Un ingrediente es ${a}</span>`:`<span>${a} + ${b}</span>`;
- pill.innerHTML=`<span class="q">?</span>${txt}${puntos(p.paso)}${p.paso<3?'<button type="button" class="mas" data-p="mas">Otra</button>':''}<button type="button" class="x" data-p="cerrar" aria-label="Quitar la pista">×</button>`;}
+ pill.innerHTML=`<span class="q">?</span>${txt}${puntos(p.paso)}${p.paso<3?`<button type="button" class="mas${sin}" data-p="mas" title="Gasta 1 pista">Otra</button>`:''}<button type="button" class="x" data-p="cerrar" aria-label="Quitar la pista">×</button>`;}
 
 // Los ingredientes que la pista deja ver: la constelación los ilumina y les pone el nombre.
 export const ingredientes=()=>{const p=st.pista;return !p||p.paso<2?[]:p.paso===2?[BY[p.id].p[0]]:BY[p.id].p;};
@@ -67,7 +77,9 @@ function pedirColor(x){const c=cadena(x);if(!c)return;fallos=0;
  const fam=BY[c.t].fam;if(!openFams.has(fam)){openFams.add(fam);renderPalette();}   // si está en otra familia, se despliega
  empezar(c.t,desde);
  const s=document.querySelector(`.slot[data-id="${c.t}"]`);if(s)s.scrollIntoView({block:'nearest',behavior:'smooth'});}
-function mas(){const p=st.pista;if(!p)return;p.paso=Math.min(3,p.paso+1);abierta=false;guardar();pintar();}
+function mas(){const p=st.pista;if(!p||p.paso>=3)return;
+ if(disponibles()<1){toast(avisoSin());return;}
+ st.pistasGastadas++;p.paso++;abierta=false;guardar();pintar();}
 function quitar(){st.pista=null;abierta=false;guardar();pintar();}
 
 // Lo llama la mezcla: un fallo suma; un color nuevo pone a cero y, si era el de la pista, la cierra.
@@ -77,6 +89,9 @@ export function alMezclar(nuevo){if(!nuevo){fallos++;pintar();return;}
 btn.onclick=()=>pedir();
 // Escape con la tarjeta del acertijo a la vista: la recoge en la pastilla, como «Lo intento» (v1.15).
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden){e.stopImmediatePropagation();abierta=false;pintar();}},true);
+// Un «?» de la ficha (las mezclas que le quedan al color) pide la pista de esa mezcla (v1.33).
+$('lPend').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(!q)return;pedirColor(q.dataset.q);
+ if(matchMedia('(max-width:760px)').matches)closeLore();});   // en el móvil la hoja de la ficha taparía la tarjeta de la pista
 // Un «?» de la paleta pide la pista de su color.
 $('palList').addEventListener('click',e=>{const s=e.target.closest('.slot');if(s)pedirColor(s.dataset.id);});
 $('palList').addEventListener('keydown',e=>{const s=e.target.closest('.slot');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pedirColor(s.dataset.id);}});

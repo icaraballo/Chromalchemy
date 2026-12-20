@@ -16,6 +16,7 @@ export const st={
  mueve:null,                 // bola que se está moviendo a mano: {id, pid, x, y} (T-17)
  lastNew:null,               // último color descubierto (anima su entrada en la paleta)
  pista:null,                 // la pista en curso: {id, paso 1-3} (pistas.js)
+ pistasGastadas:0,        // pistas ganadas ya gastadas en «Otra pista» (v1.33; pistas.js)
  pistasUsadas:0,             // cuántas pistas se han pedido en la partida (se envía al opinar)
  pistaIngr:[],               // los ingredientes que la pista deja ver (los ilumina la constelación)
  revelado:false,             // «Revelar todo» (?dev=1) pulsado: desde ahí no se guarda nada
@@ -49,6 +50,6 @@ export function ahora(){const k=st.ver;
    mover, reordenar o pedir una pista no machaca la partida de verdad. */
 const CLAVE='chromalchemy';
 let falloGuardado=false;
-export function guardar(){if(st.revelado)return;try{localStorage.setItem(CLAVE,JSON.stringify({v:1,order,logros:[...logros],pista:st.pista,pistas:st.pistasUsadas,fijas:Object.fromEntries([...nodes.values()].filter(n=>n.fija).map(n=>[n.id,n.fija.map(v=>+v.toFixed(4))]))}));}catch{if(!falloGuardado){falloGuardado=true;dispatchEvent(new Event('guardado-fallo'));}}}
+export function guardar(){if(st.revelado)return;try{localStorage.setItem(CLAVE,JSON.stringify({v:1,order,logros:[...logros],pista:st.pista,pistas:st.pistasUsadas,gastadas:st.pistasGastadas,fijas:Object.fromEntries([...nodes.values()].filter(n=>n.fija).map(n=>[n.id,n.fija.map(v=>+v.toFixed(4))]))}));}catch{if(!falloGuardado){falloGuardado=true;dispatchEvent(new Event('guardado-fallo'));}}}
 export function leerGuardado(){try{const g=JSON.parse(localStorage.getItem(CLAVE));if(g&&Array.isArray(g.order))return g;}catch{}return null;}
 export function addNode(id,x,y,delay){const n={id,x,y,vx:0,vy:0,r:0,born:st.now+(delay||0),pulse:0,shake:0,ph:Math.random()*TAU};nodes.set(id,n);order.push(id);st.ver++;return n;}

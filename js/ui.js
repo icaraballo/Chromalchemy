@@ -61,7 +61,7 @@ logroEl.onclick=e=>{const op=e.target.closest('[data-l="op"]');clearTimeout(logr
 
 /* ---------- Partida nueva: los cinco básicos en pentágono ----------
    La explicación la da el gesto guiado, que arranca portada.js al empezar. */
-export function reset(){quitarGesto();resetCam();st.revelado=false;st.mueve=null;st.pista=null;st.pistasUsadas=0;nodes.clear();order.length=0;logros.clear();st.effects=[];st.selected=null;st.hover=null;closeLore();toastEl.hidden=true;quitarLogros();openFams.clear();
+export function reset(){quitarGesto();resetCam();st.revelado=false;st.mueve=null;st.pista=null;st.pistasUsadas=0;st.pistasGastadas=0;nodes.clear();order.length=0;logros.clear();st.effects=[];st.selected=null;st.hover=null;closeLore();toastEl.hidden=true;quitarLogros();openFams.clear();
  BASICS.forEach((id,i)=>{const a=-Math.PI/2+i*TAU/5;addNode(id,st.W/2+Math.cos(a)*120*st.S,st.H/2+Math.sin(a)*120*st.S,i*.09);openFams.add(BY[id].fam);});
  renderPalette();updateProgress();hint.hidden=true;novedadVista();guardar();dispatchEvent(new Event('pistas'));}
 // «Reiniciar» pregunta con la hoja de «¿Empezar de cero?» (portada.js, v1.17).
@@ -87,7 +87,7 @@ export function restaurar(){const r=reconstruir(leerGuardado());if(!r)return fal
  // da por visto, para que no salten todos de golpe en el siguiente color.
  for(const pct of [25,50,75])if(order.length>=Math.ceil(DATA.length*pct/100))logros.add('gama:'+pct);
  if(DATA.filter(d=>d.cert==='ley'||(d.nota&&d.nota.cert==='ley')).every(d=>nodes.has(d.id)))logros.add('leyendas');
- st.pistasUsadas=r.pistas;st.pista=r.pista;
+ st.pistasUsadas=r.pistas;st.pistasGastadas=r.gastadas;st.pista=r.pista;
  if(!r.limpio)guardar();
  dispatchEvent(new Event('pistas'));
  renderPalette();updateProgress();

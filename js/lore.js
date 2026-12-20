@@ -34,7 +34,7 @@ export function openLore(id){const d=BY[id];st.selected=id;
   const t=!luego.length?`Te quedan ${q} con ${nm}, y ya ${pen.length===1?'puedes hacerla':'puedes hacerlas'}.`
    :!ahora.length?`Te quedan ${q} con ${nm}, pero antes necesitas otros colores.`
    :`Te quedan ${q} con ${nm}: <b>${ahora.length}</b> ya ${ahora.length===1?'se puede hacer':'se pueden hacer'} y ${luego.length} ${luego.length===1?'necesita':'necesitan'} un color que aún no tienes.`;
-  ph=`<div class="pend-t">${t}</div><div class="qrow">${'<span class="ya">?</span>'.repeat(ahora.length)}${'<span>?</span>'.repeat(luego.length)}</div>`;}
+  ph=`<div class="pend-t">${t}</div><div class="qrow">${ahora.map(k=>`<button type="button" class="ya" data-q="${k}" aria-label="Pedir la pista de una mezcla que ya puedes hacer">?</button>`).join('')}${luego.map(k=>`<button type="button" data-q="${k}" aria-label="Pedir la pista de una mezcla que aún no puedes hacer">?</button>`).join('')}</div><div class="qhelp">Toca un «?» para pedir su pista.</div>`;}
  else ph=`<div class="pend-t"><b style="color:var(--doc)">✓</b> Has sacado todas las mezclas de ${esc(d.name)}.</div>`;
  if(known.length)ph+=`<div class="done-list"><span class="lbl">Ya sacadas:</span>${known.map(chip).join('')}</div>`;
  $('lPend').innerHTML=ph;
@@ -42,4 +42,4 @@ export function openLore(id){const d=BY[id];st.selected=id;
  lore.hidden=false;}
 export function closeLore(){lore.hidden=true;st.selected=null;}
 $('loreClose').onclick=closeLore;
-lore.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&nodes.has(b.dataset.go)){openLore(b.dataset.go);lore.scrollTop=0;}});
+lore.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&nodes.has(b.dataset.go)){openLore(b.dataset.go);$('loreScroll').scrollTop=0;}});

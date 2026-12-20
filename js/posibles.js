@@ -44,10 +44,11 @@ export function crear(DATA){
    if(Array.isArray(f)&&f.length===2&&f.every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1))fijas[id]=f;}
   const logros=Array.isArray(g.logros)?g.logros.filter(k=>typeof k==='string'):[];
   const pistas=Math.max(0,Number.isFinite(g.pistas)?g.pistas|0:0);
+  const gastadas=Math.max(0,Number.isFinite(g.gastadas)?g.gastadas|0:0);
   const p=g.pista&&typeof g.pista==='object'?g.pista:null,paso=p?p.paso|0:0;
   const pista=p&&typeof p.id==='string'&&Object.hasOwn(BY,p.id)&&posible(p.id,vistos)&&paso>=1&&paso<=3
    ?{id:p.id,paso,...(typeof p.desde==='string'&&Object.hasOwn(BY,p.desde)&&BY[p.desde].p&&!vistos.has(p.desde)&&cadena(p.desde,vistos)?.t===p.id?{desde:p.desde}:{})}
    :null;
-  const limpio=g.order.length===orden.length&&g.order.every((id,i)=>id===orden[i])&&(g.pistas===undefined||g.pistas===pistas);
-  return{order:orden,fijas,logros,pistas,pista,limpio};}
+  const limpio=g.order.length===orden.length&&g.order.every((id,i)=>id===orden[i])&&(g.pistas===undefined||g.pistas===pistas)&&(g.gastadas===undefined||g.gastadas===gastadas);
+  return{order:orden,fijas,logros,pistas,gastadas,pista,limpio};}
  return{posible,mezclas,famPosible,cadena,gen,reconstruir};}

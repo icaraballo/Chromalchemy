@@ -131,6 +131,11 @@ ok(r1 && r1.limpio && r1.order.join() === [...BASICS, 'naranja', 'verde'].join()
 ok(r1.fijas.naranja && !r1.fijas.fantasma && !r1.fijas.verde, 'reconstruir filtra fijas fuera de [0,1] o de colores no descubiertos');
 ok(r1.logros.length === 1 && r1.logros[0] === 'rojos:50', 'reconstruir filtra logros no textuales');
 ok(r1.pista && r1.pista.id === 'rosa' && r1.pista.paso === 2, 'reconstruir conserva una pista posible');
+// Pistas ganadas (v1.33): sólo se guardan las gastadas; las partidas de antes no traen el campo
+ok(r1.gastadas === 0 && r1.limpio, 'una partida sin «gastadas» arranca con 0 y sigue limpia');
+const rg = motor.reconstruir({order: [...BASICS, 'naranja'], gastadas: 4}, BASICS);
+ok(rg.gastadas === 4 && rg.limpio, 'reconstruir conserva las pistas gastadas');
+ok(motor.reconstruir({order: [...BASICS], gastadas: -3}, BASICS).gastadas === 0 && !motor.reconstruir({order: [...BASICS], gastadas: -3}, BASICS).limpio, 'reconstruir sanea gastadas negativas');
 
 // Cambio de receta entre versiones (H-01): el jugador tenía azul-klein y sus descendientes sin tener azul-persa
 const r2 = motor.reconstruir({

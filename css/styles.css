@@ -130,7 +130,9 @@ a{color:var(--accent)}
 .vista.dcha{left:auto;right:14px}
 .zoom-out{background:var(--panel-solid);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;color:var(--fg);cursor:pointer;box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
 /* lore card */
-.lore{position:absolute;top:16px;right:16px;width:min(380px,calc(100% - 32px));max-height:calc(100% - 32px);overflow-y:auto;background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;z-index:4;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
+.lore{position:absolute;top:16px;right:16px;width:min(380px,calc(100% - 32px));max-height:calc(100% - 32px);overflow-y:auto;background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;display:flex;flex-direction:column;z-index:4;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)}
+.lore-scroll{overflow-y:auto;min-height:0;padding:20px 20px 18px}
+.lore>.x{z-index:2;background:var(--panel-solid);box-shadow:inset 0 0 0 1px var(--line)}
 .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.05);cursor:pointer;font-size:18px;line-height:1;color:var(--muted)}
 /* La ficha como «libro de pigmentos» (T-20, v1.18): una muestra rectangular pegada y algo
    torcida, como en un muestrario; a su lado el número, el nombre en cursiva y los datos en mono. */
@@ -160,9 +162,11 @@ a{color:var(--accent)}
 .pend{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .pend-t{font-size:14px;color:#D9D6E4;margin-bottom:8px}
 .pend-t b{font-weight:700;color:var(--fg)}
+.qhelp{margin:-2px 0 10px;font-size:12px;color:var(--muted)}
 .qrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.qrow span{width:26px;height:26px;border-radius:50%;border:1px dashed rgba(236,232,255,.28);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:rgba(236,232,255,.45)}
-.qrow span.ya{border-color:rgba(201,190,255,.75);color:var(--accent)}
+.qrow button{padding:0;background:none;cursor:pointer;width:26px;height:26px;border-radius:50%;border:1px dashed rgba(236,232,255,.28);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:rgba(236,232,255,.45)}
+.qrow button:hover{border-color:rgba(201,190,255,.6)}
+.qrow button.ya{border-color:rgba(201,190,255,.75);color:var(--accent)}
 .done-list .lbl{font-size:12px;margin-right:2px}
 /* Las fuentes, como notas al pie: una línea fina y la lista numerada, sin superíndices en el texto. */
 .src{margin:16px 0 0;padding:10px 0 0 18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted)}
@@ -243,7 +247,8 @@ body.panning,body.panning *{cursor:move!important}
   .pi{position:relative}
   .pi .bd{display:none}
   .slots{width:100%}
-  .lore{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:70%;z-index:30;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .lore{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:70%;z-index:30;border-radius:18px 18px 0 0}
+  .lore-scroll{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
   /* En la hoja del móvil, la muestra algo más pequeña: a 360 px caben la muestra y el nombre. */
   .lore-top{gap:14px}
   .lore-muestra{width:78px;height:96px}
@@ -403,3 +408,10 @@ body.panning,body.panning *{cursor:move!important}
 .aj-inter:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .priv-texto a{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.aj-inter,.aj-inter::after{transition:none}}
+
+/* Pistas ganadas (v1.33): el número en el botón y el coste de «Otra pista». */
+.tools .pista-btn{position:relative}
+.tools .pista-btn .npist{position:absolute;top:-7px;right:-5px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--panel-solid);border:1px solid rgba(201,190,255,.55);color:var(--accent);font:600 10px/15px var(--mono);text-align:center;pointer-events:none}
+.tools .pista-btn .npist.cero{border-color:var(--line);color:var(--muted)}
+.pcard .coste{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.pcard .mas.sin,.ppill .mas.sin{opacity:.45}
