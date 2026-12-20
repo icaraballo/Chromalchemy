@@ -105,7 +105,7 @@ a{color:var(--accent)}
 .slot{cursor:pointer}
 .slot:hover{border-color:var(--accent);color:var(--accent)}
 .pcard{position:absolute;left:12px;top:12px;z-index:8;width:min(420px,calc(100% - 24px));box-sizing:border-box;background:var(--panel-solid);border:1px solid rgba(201,190,255,.35);border-radius:16px;padding:14px 16px 12px;box-shadow:0 20px 50px -18px rgba(0,0,0,.8)}
-.pcard .eb{display:flex;gap:10px;align-items:center;padding-right:34px;font:10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.pcard .eb{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding-right:34px;font:10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .pcard p{margin:8px 0 10px;font-size:14.5px;line-height:1.45}
 .pcard .tapado{color:var(--accent);letter-spacing:.05em}
 .pcard .row{display:flex;gap:8px;justify-content:flex-end}

@@ -51,9 +51,9 @@ export function pintar(){const p=st.pista,n=disponibles(),sin=n<1?' sin':'';cons
  if(!p){card.hidden=pill.hidden=true;return;}
  const d=BY[p.id],[a,b]=d.p.map(x=>`<b>${esc(BY[x].name)}</b>`);
  if(p.paso===1&&abierta){pill.hidden=true;card.hidden=false;
-  card.innerHTML=`<button type="button" class="x" data-p="cerrar" aria-label="Quitar la pista">×</button><div class="eb"><span>Pista · ${UNO[d.fam]}</span>${puntos(1)}</div>${aun()?`<p class="aun">${aun()}</p>`:''}<p>${acertijo(d)}</p><p class="coste">${n?`Otra pista (el ingrediente) gasta 1 de tus ${n}.`:avisoSin()}</p><div class="row"><button type="button" class="luego" data-p="luego">Lo intento</button><button type="button" class="mas${sin}" data-p="mas">Otra pista</button></div>`;return;}
+  card.innerHTML=`<button type="button" class="x" data-p="cerrar" aria-label="Quitar la pista">×</button><div class="eb"><span>El color que buscas es ${UNO[d.fam]}</span>${puntos(1)}</div>${aun()?`<p class="aun">${aun()}</p>`:''}<p>${acertijo(d)}</p><p class="coste">No hace falta resolverlo: te dice de qué familia es. ${n?`«Otra pista» te da un ingrediente y gasta 1 de tus ${n}.`:avisoSin()}</p><div class="row"><button type="button" class="luego" data-p="luego">Lo intento</button><button type="button" class="mas${sin}" data-p="mas">Otra pista</button></div>`;return;}
  card.hidden=true;pill.hidden=false;
- const txt=p.paso===1?`<button type="button" class="ver" data-p="ver">Pista · ${UNO[d.fam]}</button>`:p.paso===2?`<span>Un ingrediente es ${a}</span>`:`<span>${a} + ${b}</span>`;
+ const txt=p.paso===1?`<button type="button" class="ver" data-p="ver">Pista · ${UNO[d.fam]}</button>`:p.paso===2?`<span>Un ingrediente de la receta: ${a}</span>`:`<span>Receta: ${a} + ${b}</span>`;
  pill.innerHTML=`<span class="q">?</span>${txt}${puntos(p.paso)}${p.paso<3?`<button type="button" class="mas${sin}" data-p="mas" title="Gasta 1 pista">Otra</button>`:''}<button type="button" class="x" data-p="cerrar" aria-label="Quitar la pista">×</button>`;}
 
 // Los ingredientes que la pista deja ver: la constelación los ilumina y les pone el nombre.
