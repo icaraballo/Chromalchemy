@@ -1625,9 +1625,9 @@
   "de": 2.3,
   "cert": "doc",
   "nombre": "Del latín paeonia, y este del griego paiōnía.",
-  "historia": "El médico griego Dioscórides ya relacionaba una hierba llamada aglaofotis con la familia de la peonía.",
+  "historia": "Son plantas de flores grandes y vistosas; la peonía china (Paeonia lactiflora) se cultiva como ornamental en China desde el siglo VII. El médico griego Dioscórides ya relacionaba una hierba llamada aglaofotis con la familia de la peonía.",
   "nota": null,
-  "acertijo": "Soy una flor de nombre griego. El médico Dioscórides ya relacionaba con mi familia una hierba llamada aglaofotis.",
+  "acertijo": "Soy una flor de pétalos grandes y vistosos, y una de mis especies se cultiva en China como adorno desde el siglo VII. Mi nombre viene del griego.",
   "src": [
    [
     "RAE · peonía",
@@ -2450,9 +2450,9 @@
   "de": 1,
   "cert": "doc",
   "nombre": "Por Henry Davey, que lo introdujo en Inglaterra.",
-  "historia": "Es un pigmento de tierra hecho con arcilla y pizarra muy molidas.",
+  "historia": "Es un pigmento de tierra hecho con arcilla y pizarra muy molidas. Sirve sobre todo para matizar otros colores. El original ya no se fabrica: hoy lo que se vende con ese nombre suele ser una mezcla de ultramar sintético, negro de humo y blanco de zinc.",
   "nota": null,
-  "acertijo": "Soy un pigmento de tierra: arcilla y una roca de tejados, muy molidas. Llevo, mal escrito, el apellido de quien me trajo a Inglaterra.",
+  "acertijo": "Soy arcilla y pizarra muy molidas, y sirvo sobre todo para matizar otros colores. El original ya no se vende: lo que lleva mi nombre suele ser una mezcla.",
   "src": [
    [
     "CAMEO · Davey's gray",
@@ -4842,13 +4842,17 @@
   "de": 2.6,
   "cert": "doc",
   "nombre": "También verde de Rinman, por su descubridor.",
-  "historia": "Lo descubrió el químico sueco Sven Rinman en 1780. Es óxido de zinc con cobalto. Apenas se usa porque colorea poco y es caro.",
+  "historia": "Lo descubrió el químico sueco Sven Rinman en 1780. Es óxido de zinc con cobalto. Apenas se usa porque colorea poco y es caro. Su tono es un verde azulado, semitransparente y de poco poder colorante.",
   "nota": null,
-  "acertijo": "Me descubrió el químico sueco Sven Rinman en 1780. Apenas se me usa: coloreo poco y soy caro.",
+  "acertijo": "Me descubrió en 1780 el químico sueco Sven Rinman, y también me llaman con su apellido. Mi tono es azulado, coloreo poco y soy caro, así que apenas se me usa.",
   "src": [
    [
     "Wikipedia · Cobalt green",
     "https://en.wikipedia.org/wiki/Cobalt_green"
+   ],
+   [
+    "CAMEO · Rinman's green",
+    "https://cameo.mfa.org/wiki/Rinman%27s_green"
    ]
   ]
  },
@@ -4892,9 +4896,9 @@
   "de": 3,
   "cert": "doc",
   "nombre": "En latín, Wisteria: Thomas Nuttall bautizó el género en 1818 en honor del anatomista Caspar Wistar.",
-  "historia": "Cuando le preguntaron por qué escribió Wisteria y no Wistaria, Nuttall dijo que por eufonía. Su biógrafo cree que pensaba en un amigo suyo apellidado Wister.",
+  "historia": "Es una trepadora leñosa de flores colgantes en largos racimos. Cuando le preguntaron por qué escribió Wisteria y no Wistaria, Nuttall dijo que por eufonía. Su biógrafo cree que pensaba en un amigo suyo apellidado Wister.",
   "nota": null,
-  "acertijo": "Mi nombre latino honra al anatomista Caspar Wistar. Nuttall lo escribió con otra vocal «por eufonía», aunque quizá pensaba en un amigo suyo.",
+  "acertijo": "Soy una trepadora cuyas flores cuelgan en largos racimos. Mi nombre latino honra a un anatomista, aunque quizá su autor pensaba en un amigo suyo.",
   "src": [
    [
     "Wikipedia · Wisteria",
@@ -5938,13 +5942,17 @@
   "de": 4.5,
   "cert": "doc",
   "nombre": "Por Marte, dios romano de la guerra y patrón del hierro.",
-  "historia": "Es un pigmento de óxido de hierro creado en el siglo XX.",
+  "historia": "Es un pigmento de óxido de hierro creado en el siglo XX. Es opaco y, a diferencia de la mayoría de los óxidos negros de hierro naturales, magnético. Los alquimistas llamaban Marte al hierro.",
   "nota": null,
-  "acertijo": "Llevo el nombre del dios romano de la guerra, patrón del hierro. Soy un óxido de hierro del siglo XX.",
+  "acertijo": "Soy un óxido de hierro artificial del siglo XX, opaco y magnético. Llevo el nombre del dios de la guerra, que los alquimistas daban también al hierro.",
   "src": [
    [
     "Wikipedia · Mars Black (pigment)",
     "https://en.wikipedia.org/wiki/Mars_Black_(pigment)"
+   ],
+   [
+    "Winsor & Newton · Mars Black",
+    "https://www.winsornewton.com/products/artists-oil-colour-mars-black"
    ]
   ]
  },
