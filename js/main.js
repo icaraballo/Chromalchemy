@@ -12,6 +12,7 @@ import './opinion.js';
 import './ajustes.js';
 import './poster.js';
 import './atras.js';
+import './novedades.js';
 import {$} from './utils.js';
 
 resize();makeStars();new ResizeObserver(()=>resize()).observe($('stage'));

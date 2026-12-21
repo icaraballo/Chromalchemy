@@ -415,3 +415,14 @@ body.panning,body.panning *{cursor:move!important}
 .tools .pista-btn .npist.cero{border-color:var(--line);color:var(--muted)}
 .pcard .coste{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
 .pcard .mas.sin,.ppill .mas.sin{opacity:.45}
+
+/* ---------- Novedades y versión nueva (v1.36, pieza común js/avisos-version.js) ----------
+   Con el aire del juego: panel oscuro de cristal, título en Instrument Serif y el lila del acento. */
+:root{--av-fondo:var(--panel-solid);--av-texto:var(--fg);--av-acento:var(--accent);--av-acento-texto:#14131e;
+ --av-velo:rgba(5,5,10,.62);--av-fuente:var(--body);--av-fuente-titulo:var(--display);--av-radio:18px;--av-foco:var(--oro);
+ --av-nuevo:#3f9e6e;--av-cambiado:#b8862c;--av-quitado:#b5523c;--av-bloqueo-fondo:var(--bg);--av-bloqueo-texto:var(--fg)}
+.av-bocadillo,.av-banda{border:1px solid rgba(201,190,255,.22)}
+.av-pico{border-right:1px solid rgba(201,190,255,.22);border-bottom:1px solid rgba(201,190,255,.22)}
+.av-titulo{font-weight:400;font-size:24px;line-height:1.1}
+.av-bloqueo .av-titulo{font-size:30px}
+.av-etiqueta{font-family:var(--mono);font-weight:600;letter-spacing:.04em}

@@ -24,44 +24,47 @@
 <!-- Tipografías desde el repo (v1.16): nada sale a Google al jugar. Se adelantan las dos que se ven al abrir. -->
 <link rel="preload" href="fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fuentes.css?v=1.35">
-<link rel="stylesheet" href="css/styles.css?v=1.35">
+<link rel="stylesheet" href="css/fuentes.css?v=1.36">
+<link rel="stylesheet" href="css/styles.css?v=1.36">
+<!-- Pieza común de todas las apps (v1.36): novedades al abrir, actualizar desde Play y avisar de versión nueva en la web. -->
+<script src="js/avisos-version.js?v=1.36"></script>
 <!-- Versión en la dirección de cada archivo: GitHub Pages los deja en caché hasta 10 min y,
      sin esto, el navegador podría mezclar módulos de dos versiones. tools/version.sh la cambia. -->
 <script type="importmap">
 {"imports": {
-  "./js/atras.js": "./js/atras.js?v=1.35",
-  "./js/camera.js": "./js/camera.js?v=1.35",
-  "./js/constellation.js": "./js/constellation.js?v=1.35",
-  "./js/data.js": "./js/data.js?v=1.35",
-  "./js/drag.js": "./js/drag.js?v=1.35",
-  "./js/effects.js": "./js/effects.js?v=1.35",
-  "./js/game.js": "./js/game.js?v=1.35",
-  "./js/gesto.js": "./js/gesto.js?v=1.35",
-  "./js/lore.js": "./js/lore.js?v=1.35",
-  "./js/main.js": "./js/main.js?v=1.35",
-  "./js/opinion.js": "./js/opinion.js?v=1.35",
-  "./js/palette.js": "./js/palette.js?v=1.35",
-  "./js/pistas.js": "./js/pistas.js?v=1.35",
-  "./js/portada.js": "./js/portada.js?v=1.35",
-  "./js/poster.js": "./js/poster.js?v=1.35",
-  "./js/posibles.js": "./js/posibles.js?v=1.35",
-  "./js/privacidad.js": "./js/privacidad.js?v=1.35",
-  "./js/sheet.js": "./js/sheet.js?v=1.35",
-  "./js/state.js": "./js/state.js?v=1.35",
-  "./js/ui.js": "./js/ui.js?v=1.35",
-  "./js/utils.js": "./js/utils.js?v=1.35",
-  "./js/ajustes.js": "./js/ajustes.js?v=1.35",
-  "./js/vibra.js": "./js/vibra.js?v=1.35",
-  "./js/wheel.js": "./js/wheel.js?v=1.35"
+  "./js/atras.js": "./js/atras.js?v=1.36",
+  "./js/camera.js": "./js/camera.js?v=1.36",
+  "./js/constellation.js": "./js/constellation.js?v=1.36",
+  "./js/data.js": "./js/data.js?v=1.36",
+  "./js/drag.js": "./js/drag.js?v=1.36",
+  "./js/effects.js": "./js/effects.js?v=1.36",
+  "./js/game.js": "./js/game.js?v=1.36",
+  "./js/gesto.js": "./js/gesto.js?v=1.36",
+  "./js/lore.js": "./js/lore.js?v=1.36",
+  "./js/main.js": "./js/main.js?v=1.36",
+  "./js/novedades.js": "./js/novedades.js?v=1.36",
+  "./js/opinion.js": "./js/opinion.js?v=1.36",
+  "./js/palette.js": "./js/palette.js?v=1.36",
+  "./js/pistas.js": "./js/pistas.js?v=1.36",
+  "./js/portada.js": "./js/portada.js?v=1.36",
+  "./js/poster.js": "./js/poster.js?v=1.36",
+  "./js/posibles.js": "./js/posibles.js?v=1.36",
+  "./js/privacidad.js": "./js/privacidad.js?v=1.36",
+  "./js/sheet.js": "./js/sheet.js?v=1.36",
+  "./js/state.js": "./js/state.js?v=1.36",
+  "./js/ui.js": "./js/ui.js?v=1.36",
+  "./js/utils.js": "./js/utils.js?v=1.36",
+  "./js/ajustes.js": "./js/ajustes.js?v=1.36",
+  "./js/vibra.js": "./js/vibra.js?v=1.36",
+  "./js/wheel.js": "./js/wheel.js?v=1.36"
 }}
 </script>
-<script type="module" src="js/main.js?v=1.35"></script>
+<script type="module" src="js/main.js?v=1.36"></script>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><h1>Chrom<i>alchemy</i></h1><span class="tag">v1.35</span><span class="brand-sep" aria-hidden="true">·</span><button type="button" class="enlace-priv" id="privacidadBtn">Privacidad</button></div>
+    <div class="brand"><h1>Chrom<i>alchemy</i></h1><span class="tag">v1.36</span><span class="brand-sep" aria-hidden="true">·</span><button type="button" class="enlace-priv" id="privacidadBtn">Privacidad</button></div>
     <div class="progress"><div class="count"><b id="cnt">5</b> / <span id="tot">246</span></div><div class="bar" id="bar"></div></div>
     <div class="tools">
       <button type="button" class="wheel-btn" id="openWheel"><i></i>Gama</button>
