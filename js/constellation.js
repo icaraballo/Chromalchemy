@@ -1,7 +1,7 @@
 /* ---------- Constelación: simulación de fuerzas y dibujo en canvas ---------- */
 import {DATA,BY,KIDS} from './data.js';
 import {st,nodes,order,pending,ahora} from './state.js';
-import {nivelAyuda} from './posibles.js';
+import {nivelFallos,nivelLatido} from './posibles.js';
 import {cam,clampCam} from './camera.js';
 import {drawGesto} from './gesto.js';
 import {rgb,rgba,lighten,lum,TAU,clamp,elastic,easeOut,reduce,$} from './utils.js';
@@ -135,10 +135,12 @@ function drawLinks(){const {selected,hover}=st;ctx.globalCompositeOperation='lig
 const nodePos=n=>[n.x+(n.shake?Math.sin(st.now*55)*n.shake*7*st.S:0),n.y];
 // Las bolas con alguna mezcla posible ahora (T-16) laten el doble de amplio y con el halo algo
 // más vivo: sutil, para quien se fije. Con «reducir movimiento», sólo el halo.
-// La ayuda al atascarte (T-24, v1.34): nivel suavizado 0..1 (nivelAyuda), lo mueve draw().
-let ayuda=0,tAyuda=0;
-function drawNode(n){const sc=birthScale(n)*rz();if(sc<=0)return;const hex=BY[n.id].hex,[x,y]=nodePos(n),vivo=ahora().colores.has(n.id),ag=agarre(n);
- ctx.globalAlpha=vivo?1:1-ayuda*.5;
+// La ayuda al atascarte (T-24, v1.34): los dos niveles, suavizados, los mueve draw(). El latido va en
+// todas las que tienen mezcla posible; la de los fallos, sólo en las de los colores más fáciles (v1.37).
+let latido=0,auxilio=0,tAyuda=0;
+function drawNode(n){const sc=birthScale(n)*rz();if(sc<=0)return;const hex=BY[n.id].hex,[x,y]=nodePos(n),ya=ahora(),vivo=ya.colores.has(n.id),facil=ya.faciles.has(n.id),ag=agarre(n);
+ const ayuda=facil?Math.max(latido,auxilio):vivo?latido*(1-auxilio):0;
+ ctx.globalAlpha=facil?1:1-Math.max(vivo?0:latido,auxilio)*.5;
  const r=n.r*sc*(reduce?1:1+(vivo?.07+ayuda*.17:.035)*Math.sin(st.now*(1.8+(vivo?ayuda*1.8:0))+n.ph))*(1+n.pulse*.35)*(ag?ag.esc:1);const dark=lum(hex)<.16,h=(vivo?1.4+ayuda*1.7:1)*(ag?ag.brillo:1),hr=r*3.4*(ag?ag.brillo:1);
  ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(x,y,r*.2,x,y,hr);
  const hc=dark?'#8c8aa8':hex;g.addColorStop(0,rgba(hc,(dark?.3:.55)*h));g.addColorStop(.35,rgba(hc,(dark?.1:.17)*h));g.addColorStop(1,rgba(hc,0));ctx.fillStyle=g;circle(x,y,hr);ctx.fill();
@@ -156,6 +158,9 @@ function drawRings(){const {selected,hover,drag,S}=st;
   ctx.strokeStyle=rgba(hex,.95);ctx.lineWidth=2*w;ctx.setLineDash([5*w,5*w]);ctx.lineDashOffset=reduce?0:-st.now*20*w;circle(x,y,r+8*S*w);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;
   if(!reduce&&ag.t<.6){const p=ag.t/.6,e=easeOut(p);ctx.strokeStyle=rgba(hex,.9*(1-p));ctx.lineWidth=(3*(1-p)+.5)*w;circle(x,y,n.r*rz()+e*46*S*w);ctx.stroke();
    ctx.strokeStyle=`rgba(255,255,255,${.35*(1-p)})`;ctx.lineWidth=w;circle(x,y,n.r*rz()+e*32*S*w);ctx.stroke();}}
+ // El color cogido con el teclado (v1.37): el mismo aro discontinuo que al cogerlo con el dedo.
+ if(st.tecla&&nodes.has(st.tecla)){const n=nodes.get(st.tecla),w=1/Math.sqrt(cam.z);const[x,y]=nodePos(n);
+  ctx.strokeStyle=lighten(BY[n.id].hex,.35);ctx.lineWidth=2*w;ctx.setLineDash([5*w,5*w]);ctx.lineDashOffset=reduce?0:-st.now*20*w;circle(x,y,n.r*rz()+8*S*w);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0;}
  if(selected&&nodes.has(selected)){const n=nodes.get(selected);const[x,y]=nodePos(n);ctx.strokeStyle='rgba(236,232,255,.75)';ctx.lineWidth=1.4;circle(x,y,(n.r*birthScale(n)+7*S)*rz());ctx.stroke();}
  // Los ingredientes de la pista (T-09): un aro que late, del color de acento.
  for(const id of st.pistaIngr){const n=nodes.get(id);if(!n)continue;const[x,y]=nodePos(n),k=Math.sin(st.now*3.2)*.5+.5,r=(n.r+9*S)*rz()+k*3*S/cam.z;
@@ -167,9 +172,9 @@ function drawRings(){const {selected,hover,drag,S}=st;
 function drawLabels(){const S=st.S,k=1/cam.z,hueco=Math.sqrt(st.W*st.H/Math.max(order.length,1))*cam.z;
  const showAll=(S>=.8&&order.length<=60)||order.length<=14||(cam.z>1.05&&hueco>=62);
  ctx.font=`500 ${Math.round(11.5*Math.max(S,.9))*k}px Karla, system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='top';
- for(const n of nodes.values()){const sc=birthScale(n);if(sc<.6)continue;const on=st.selected===n.id||st.hover===n||st.pistaIngr.includes(n.id);if(!showAll&&!on)continue;
+ for(const n of nodes.values()){const sc=birthScale(n);if(sc<.6)continue;const on=st.selected===n.id||st.tecla===n.id||st.hover===n||st.pistaIngr.includes(n.id);if(!showAll&&!on)continue;
   const[x,y]=nodePos(n);ctx.fillStyle=on?'rgba(244,242,250,.95)':'rgba(220,216,236,.58)';ctx.fillText(BY[n.id].name,x,y+n.r*sc*rz()+7*S*k+(st.pistaIngr.includes(n.id)?12*S*rz():0));}}
-export function draw(){const dtA=Math.min(.05,Math.max(0,st.now-tAyuda));tAyuda=st.now;ayuda+=(nivelAyuda(st.fallos,order.length)-ayuda)*Math.min(1,dtA*3.2);
+export function draw(){const dtA=Math.min(.05,Math.max(0,st.now-tAyuda));tAyuda=st.now;{const k=Math.min(1,dtA*3.2);latido+=(nivelLatido(order.length)-latido)*k;auxilio+=(nivelFallos(st.fallos)-auxilio)*k;}
  const mundo=()=>ctx.setTransform(st.DPR*cam.z,0,0,st.DPR*cam.z,st.DPR*cam.x,st.DPR*cam.y);
  // El fondo que el mundo no cubre, en la pantalla; el fondo y las nebulosas, con la cámara; las
  // estrellas no se mueven; lo demás, con la cámara.

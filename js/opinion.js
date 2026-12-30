@@ -42,7 +42,7 @@ export function abrirOpinion(){clearTimeout(cierre);abierta=true;origen=document
   return `<label>${esc(p.texto)}${campo}</label>`;}).join('');
  form.hidden=false;gracias.hidden=true;aviso.textContent='';enviar.disabled=false;enviar.textContent='Enviar';
  hoja.hidden=velo.hidden=false;hoja.getBoundingClientRect();   // para que haya transición
- hoja.classList.add('abierta');velo.classList.add('abierta');caja.scrollTop=0;ajustar();}
+ hoja.classList.add('abierta');velo.classList.add('abierta');caja.scrollTop=0;$('opinionCerrar').focus({preventScroll:true});ajustar();}
 
 export function cerrarOpinion(){if(!abierta)return;abierta=false;
  if(document.activeElement&&hoja.contains(document.activeElement))document.activeElement.blur();

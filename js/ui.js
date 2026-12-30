@@ -2,8 +2,8 @@
 import {DATA,FAMS,BY,BASICS,gen} from './data.js';
 import {st,nodes,order,openFams,logros,addNode,guardar,leerGuardado,reconstruir} from './state.js';
 import {renderPalette,updateProgress} from './palette.js';
-import {openLore,closeLore} from './lore.js';
-import {wheel} from './wheel.js';
+import {openLore,closeLore,enfocarFicha} from './lore.js';
+import {wheel,closeWheel} from './wheel.js';
 import {resetCam} from './camera.js';
 import {abrirOpinion,yaOpino} from './opinion.js';
 import {quitarGesto} from './gesto.js';
@@ -29,7 +29,7 @@ export function toast(html,id,label){const body=html.startsWith('<span')?html:`<
  toastEl.innerHTML=`<span style="display:flex;gap:10px;align-items:center;min-width:0">${body}</span>`+(id?`<button type="button">${esc(label)}</button>`:'');
  toastEl.hidden=false;toastEl.classList.remove('show');void toastEl.offsetWidth;toastEl.classList.add('show');clearTimeout(toastT);
  toastT=setTimeout(()=>{toastEl.hidden=true;},id?5200:2800);
- if(id)toastEl.querySelector('button').onclick=()=>{openLore(id);toastEl.hidden=true;};}
+ if(id)toastEl.querySelector('button').onclick=e=>{openLore(id);toastEl.hidden=true;if(!e.detail)enfocarFicha(()=>document.querySelector(`.pi[data-id="${id}"]`));};}
 addEventListener('guardado-fallo',()=>toast('Este navegador no deja guardar la partida: se perderá al cerrar.'));
 
 /* ---------- Logros ----------
@@ -61,7 +61,7 @@ logroEl.onclick=e=>{const op=e.target.closest('[data-l="op"]');clearTimeout(logr
 
 /* ---------- Partida nueva: los cinco básicos en pentágono ----------
    La explicación la da el gesto guiado, que arranca portada.js al empezar. */
-export function reset(){quitarGesto();resetCam();st.revelado=false;st.mueve=null;st.pista=null;st.pistasUsadas=0;st.pistasGastadas=0;st.fallos=0;nodes.clear();order.length=0;logros.clear();st.effects=[];st.selected=null;st.hover=null;closeLore();toastEl.hidden=true;quitarLogros();openFams.clear();
+export function reset(){quitarGesto();resetCam();st.revelado=false;st.mueve=null;st.tecla=null;st.pista=null;st.pistasUsadas=0;st.pistasGastadas=0;st.fallos=0;nodes.clear();order.length=0;logros.clear();st.effects=[];st.selected=null;st.hover=null;closeLore();toastEl.hidden=true;quitarLogros();openFams.clear();
  BASICS.forEach((id,i)=>{const a=-Math.PI/2+i*TAU/5;addNode(id,st.W/2+Math.cos(a)*120*st.S,st.H/2+Math.sin(a)*120*st.S,i*.09);openFams.add(BY[id].fam);});
  renderPalette();updateProgress();hint.hidden=true;novedadVista();guardar();dispatchEvent(new Event('pistas'));}
 // «Reiniciar» pregunta con la hoja de «¿Empezar de cero?» (portada.js, v1.17).
@@ -101,7 +101,7 @@ window.addEventListener('storage',e=>{if(e.key!=='chromalchemy'||st.revelado)ret
  for(const id of r.order)if(!nodes.has(id)){const[x,y]=posPadre(id),n=addNode(id,x,y,0);if(r.fijas[id])n.fija=r.fijas[id];openFams.add(BY[id].fam);nuevo=true;}
  if(nuevo){r.logros.forEach(k=>logros.add(k));renderPalette();updateProgress();dispatchEvent(new Event('pistas'));}});
 
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!wheel.hidden)wheel.hidden=true;else closeLore();}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!wheel.hidden)closeWheel();else closeLore();}});
 
 /* ---------- Modo desarrollador: «Revelar todo» sólo con ?dev=1 en la URL ----------
    Mismo interruptor que en el resto de juegos de Iñigo (p. ej. el de trail).

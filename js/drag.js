@@ -15,14 +15,14 @@ import {BY} from './data.js';
 import {st,nodes,guardar} from './state.js';
 import {cv,hit,soltarTodas} from './constellation.js';
 import {toWorld,zoomTo,panBy,vista} from './camera.js';
-import {palList,strip} from './palette.js';
+import {palList,strip,renderPalette} from './palette.js';
 import {plegar} from './sheet.js';
-import {openLore,closeLore} from './lore.js';
+import {openLore,closeLore,enfocarFicha} from './lore.js';
 import {alCoger} from './gesto.js';
 import {mix} from './game.js';
 import {toast} from './ui.js';
 import {vibrarCoger} from './vibra.js';
-import {rgba,lighten,darken,clamp,$} from './utils.js';
+import {rgba,lighten,darken,clamp,esc,$} from './utils.js';
 
 const ghost=$('ghost');
 const MANTENER=500; // ms para coger la muestra desde una bola
@@ -38,7 +38,17 @@ function palDown(e){const it=e.target.closest('.pi');if(!it)return;
  if(e.pointerType==='mouse'){if(e.button!==0)return;e.preventDefault();}
  else if(!e.target.closest('.sw')){st.drag={id:it.dataset.id,from:'pal',pid:e.pointerId,sx:e.clientX,sy:e.clientY,type:e.pointerType,started:false,tapOnly:true};return;}
  st.drag={id:it.dataset.id,from:'pal',pid:e.pointerId,sx:e.clientX,sy:e.clientY,type:e.pointerType,started:false};}
-function palKey(e){const it=e.target.closest('.pi');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLore(it.dataset.id);}}
+/* Con el teclado (v1.37): Intro abre la ficha; Espacio coge el color y, con otro ya cogido, los mezcla.
+   Espacio sobre el mismo, o Escape, lo suelta. */
+function palKey(e){const it=e.target.closest('.pi');if(!it||e.repeat&&e.key===' ')return;const id=it.dataset.id,caja=e.currentTarget;
+ if(e.key==='Enter'){e.preventDefault();openLore(id);enfocarFicha(()=>caja.querySelector(`[data-id="${id}"]`));}
+ else if(e.key===' '){e.preventDefault();const con=st.tecla;
+  if(con===id){soltarTecla();return;}
+  if(con&&nodes.has(con)){st.tecla=null;mix(con,id);renderPalette();return;}
+  st.tecla=id;alCoger();renderPalette();toast(`Has cogido <b>${esc(BY[id].name)}</b>. Ve a otro color y pulsa Espacio para mezclarlos.`);}}
+function soltarTecla(){st.tecla=null;renderPalette();toast('Color soltado.');}
+// Escape con un color cogido sólo lo suelta. Con una ventana o la portada encima, manda lo de encima.
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.tecla&&(palList.contains(document.activeElement)||strip.contains(document.activeElement))){e.stopImmediatePropagation();soltarTecla();}},true);
 for(const el of [palList,strip]){el.addEventListener('pointerdown',palDown);el.addEventListener('keydown',palKey);}
 
 /* ---------- En la constelación ---------- */

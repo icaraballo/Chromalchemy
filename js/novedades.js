@@ -8,9 +8,13 @@
    y que la versión actual tiene su entrada. tools/version.sh cambia VERSION. */
 import {$} from './utils.js';
 
-export const VERSION='1.36';
+export const VERSION='1.37';
 
 const NOVEDADES={
+ '1.37':[
+  '~ Si te atascas, la ayuda es más clara: tras varios fallos seguidos sólo se encienden unas pocas bolas, las de los colores más fáciles.',
+  '+ En el ordenador se puede jugar entero con el teclado: cómo se hace, en Ajustes.',
+ ],
  '1.36':[
   '+ Al abrir una versión nueva, aquí verás lo que ha cambiado.',
   '+ La app te avisa cuando hay una versión nueva en Google Play y se actualiza sin salir del juego.',

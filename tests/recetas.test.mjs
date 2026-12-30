@@ -2,7 +2,7 @@
 // orden del JSON, se llega a los 246 colores. Y el catálogo cumple sus reglas (CH-DESIGN §2).
 // Uso: npm test   (o node tests/recetas.test.mjs)
 import {readFileSync} from 'node:fs';
-import {crear, nivelAyuda} from '../js/posibles.js';
+import {crear, nivelFallos, nivelLatido} from '../js/posibles.js';
 
 const DATA = JSON.parse(readFileSync(new URL('../data/colores.json', import.meta.url), 'utf8'));
 const BASICS = ['rojo', 'amarillo', 'azul', 'blanco', 'negro'];
@@ -155,10 +155,15 @@ ok(r3 && r3.order.join() === [...BASICS, 'naranja'].join() && r3.pista === null 
 
 // 8. Coherencia de versión y cabeceras CSP en index.html, privacidad.html, js/data.js y app-android
 // 8. Ayuda al atascarte (T-24, v1.34)
-ok(nivelAyuda(0, 5) === 0 && nivelAyuda(4, 40) === 0, 'nivelAyuda: sin fallos ni partida avanzada, apagada');
-ok(Math.abs(nivelAyuda(5, 5) - 1 / 3) < 1e-9 && nivelAyuda(7, 5) === 1 && nivelAyuda(12, 5) === 1, 'nivelAyuda: sube un tercio por fallo desde el quinto y llega a 1 con el séptimo');
-ok(nivelAyuda(0, 120) > 0 && nivelAyuda(0, 120) < 0.45 && Math.abs(nivelAyuda(0, 200) - 0.45) < 1e-9 && nivelAyuda(0, 246) === 0.45, 'nivelAyuda: el latido fijo crece de 40 a 200 colores y se queda en 0,45');
-ok(nivelAyuda(5, 200) === 0.45 && nivelAyuda(6, 200) > 0.45, 'nivelAyuda: los fallos se suman por encima del latido fijo (el mayor de los dos)');
+ok(nivelFallos(0) === 0 && nivelFallos(4) === 0 && nivelLatido(5) === 0 && nivelLatido(40) === 0, 'ayuda: sin fallos ni partida avanzada, apagada');
+ok(Math.abs(nivelFallos(5) - 1 / 3) < 1e-9 && nivelFallos(7) === 1 && nivelFallos(12) === 1, 'nivelFallos: sube un tercio por fallo desde el quinto y llega a 1 con el séptimo');
+ok(nivelLatido(120) > 0 && nivelLatido(120) < 0.45 && Math.abs(nivelLatido(200) - 0.45) < 1e-9 && nivelLatido(246) === 0.45, 'nivelLatido: crece de 40 a 200 colores y se queda en 0,45');
+// Las bolas que enciende la ayuda por fallos (v1.37): pocas, y siempre con alguna mezcla que hacer entre ellas.
+{ const m = crear(DATA.map(d => ({ id: d.id, p: d.parents, fam: d.fam }))), tengo = new Set(BASICS);
+  while (tengo.size < DATA.length) {
+    const f = m.faciles(tengo), pos = DATA.filter(d => m.posible(d.id, tengo));
+    ok(f.size >= 2 && f.size <= 12 && [...f].every(x => tengo.has(x)) && pos.some(d => d.parents.every(x => f.has(x))), `faciles: con ${tengo.size} colores, de 2 a 12 bolas descubiertas y con mezcla`);
+    tengo.add(pos[pos.length >> 1].id); } }
 
 const indexHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const privHtml = readFileSync(new URL('../privacidad.html', import.meta.url), 'utf8');

@@ -12,6 +12,7 @@ import './opinion.js';
 import './ajustes.js';
 import './poster.js';
 import './atras.js';
+import './foco.js';
 import './novedades.js';
 import {$} from './utils.js';
 

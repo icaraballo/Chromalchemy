@@ -46,7 +46,10 @@ function aun(){const p=st.pista,c=p&&p.desde&&cadena(p.desde);if(!c||c.t!==p.id)
 function iluminar(){const id=st.pista&&st.pista.id;for(const s of document.querySelectorAll('.slot'))s.classList.toggle('ilum',s.dataset.id===id);}
 
 const puntos=n=>`<span class="dots" aria-label="Pista ${n} de 3">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
-export function pintar(){const p=st.pista,n=disponibles(),sin=n<1?' sin':'';const nb=$('pistaN');nb.textContent=n;nb.classList.toggle('cero',n<1);
+// Si el foco estaba en la tarjeta o la pastilla, al repintar sigue en ellas (v1.37).
+export function pintar(){const f=card.contains(document.activeElement)||pill.contains(document.activeElement);repintar();
+ if(f){const c=card.hidden?pill:card;if(c.hidden)btn.focus({preventScroll:true});else(c.querySelector('.mas')||c.querySelector('button')).focus({preventScroll:true});}}
+function repintar(){const p=st.pista,n=disponibles(),sin=n<1?' sin':'';const nb=$('pistaN');nb.textContent=n;nb.classList.toggle('cero',n<1);
  btn.classList.toggle('brilla',fallos>=FALLOS&&!p);st.pistaIngr=ingredientes();iluminar();
  if(!p){card.hidden=pill.hidden=true;return;}
  const d=BY[p.id],[a,b]=d.p.map(x=>`<b>${esc(BY[x].name)}</b>`);

@@ -40,6 +40,11 @@ export function openLore(id){const d=BY[id];st.selected=id;
  $('lPend').innerHTML=ph;
  $('lSrc').innerHTML=d.src.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a></li>`).join('');
  lore.hidden=false;}
-export function closeLore(){lore.hidden=true;st.selected=null;}
+/* Con el teclado (v1.37): al abrirla el foco va al nombre del color, y al cerrarla vuelve a donde
+   estaba (`volver` lo busca entonces, porque la paleta se repinta). Con ratón o dedo no se toca. */
+let vuelta=null;
+export function enfocarFicha(volver){vuelta=volver;$('loreScroll').scrollTop=0;$('lName').focus({preventScroll:true});}
+export function closeLore(){const dentro=lore.contains(document.activeElement),v=vuelta;vuelta=null;lore.hidden=true;st.selected=null;
+ if(dentro&&v){const e=v();if(e)e.focus({preventScroll:true});}}
 $('loreClose').onclick=closeLore;
-lore.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&nodes.has(b.dataset.go)){openLore(b.dataset.go);$('loreScroll').scrollTop=0;}});
+lore.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&nodes.has(b.dataset.go)){openLore(b.dataset.go);$('loreScroll').scrollTop=0;if(!e.detail)$('lName').focus({preventScroll:true});}});

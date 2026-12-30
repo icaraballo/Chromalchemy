@@ -9,9 +9,13 @@ export const palList=$('palList'), strip=$('strip');
    los colores que ya se pueden hacer con lo que tienes, y en la cabecera de su familia. En la
    v1.13 iba en tus colores, pero a media partida lo llevaban casi todos y no orientaba. */
 const PUNTO_FAM='<i class="pt" title="Aquí puedes descubrir algo ahora" aria-label="Aquí puedes descubrir algo ahora"></i>';
-const pi=(d,bd)=>`<div class="pi${d.id===st.lastNew?' new':''}" data-id="${d.id}" tabindex="0" role="button" aria-label="${esc(d.name)}. Arrastra para mezclar, pulsa para ver su historia"><span class="sw" style="--c:${d.hex}"></span><span class="nm">${esc(d.name)}</span>${bd}</div>`;
+const pi=(d,bd)=>`<div class="pi${d.id===st.lastNew?' new':''}${d.id===st.tecla?' cogida':''}" data-id="${d.id}" tabindex="0" role="button" aria-label="${esc(d.name)}${d.id===st.tecla?', cogido':''}. Arrastra para mezclar, pulsa para ver su historia. Con el teclado: Espacio para cogerlo o mezclarlo, Intro para su historia"><span class="sw" style="--c:${d.hex}"></span><span class="nm">${esc(d.name)}</span>${bd}</div>`;
 
-export function renderPalette(){const ya=ahora();
+// Al repintar, el foco del teclado vuelve a donde estaba (v1.37): el mismo color, «?» o familia.
+function foco(){const a=document.activeElement,c=palList.contains(a)?palList:strip.contains(a)?strip:null;if(!c)return()=>{};
+ const it=a.closest('[data-id]'),fam=a.closest('.fam'),q=it?`[data-id="${it.dataset.id}"]`:fam?`.fam[data-fam="${fam.dataset.fam}"] .fam-h`:null;
+ return()=>{const e=q&&c.querySelector(q);if(e)e.focus({preventScroll:true});};}
+export function renderPalette(){const ya=ahora(),volver=foco();
  palList.innerHTML=FAMS.map(([fid,fname,fc])=>{
   const all=DATA.filter(d=>d.fam===fid), got=all.filter(d=>nodes.has(d.id)), left=all.length-got.length;
   const open=openFams.has(fid);
@@ -26,7 +30,7 @@ export function renderPalette(){const ya=ahora();
  // La tira de la hoja plegada, en el móvil (T-10): todos tus colores en una fila, el último primero.
  strip.innerHTML=[...order].reverse().map(id=>pi(BY[id],'')).join('');
  if(st.lastNew)strip.scrollLeft=0; // el color nuevo sale primero; abrir o cerrar una familia no la mueve
- st.lastNew=null;
+ st.lastNew=null;volver();
 }
 palList.addEventListener('click',e=>{const h=e.target.closest('.fam-h');if(!h)return;const f=h.parentElement.dataset.fam;openFams.has(f)?openFams.delete(f):openFams.add(f);renderPalette();});
 

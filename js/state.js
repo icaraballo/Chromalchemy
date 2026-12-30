@@ -14,9 +14,10 @@ export const st={
  hover:null,                 // nodo bajo el puntero (o bajo lo que se arrastra)
  drag:null,                  // arrastre en curso (una muestra para mezclar)
  mueve:null,                 // bola que se está moviendo a mano: {id, pid, x, y} (T-17)
+ tecla:null,                 // color cogido con el teclado para mezclar (v1.37, drag.js)
  lastNew:null,               // último color descubierto (anima su entrada en la paleta)
  pista:null,                 // la pista en curso: {id, paso 1-3} (pistas.js)
- fallos:0,                 // mezclas seguidas que no dieron nada: sube la ayuda de las bolas (nivelAyuda, v1.34)
+ fallos:0,                 // mezclas seguidas que no dieron nada: sube la ayuda de las bolas (nivelFallos, v1.34)
  pistasGastadas:0,        // pistas ganadas ya gastadas en «Otra pista» (v1.33; pistas.js)
  pistasUsadas:0,             // cuántas pistas se han pedido en la partida (se envía al opinar)
  pistaIngr:[],               // los ingredientes que la pista deja ver (los ilumina la constelación)
@@ -33,13 +34,13 @@ export const pending=id=>KIDS[id].filter(k=>!nodes.has(k));
 
 /* ---------- Qué se puede hacer ahora (T-16), sobre lo descubierto ----------
    La constelación lo consulta en cada fotograma: lo que vale para toda la partida (qué colores
-   tienen alguna mezcla posible, qué colores que faltan ya se pueden hacer y qué familias tienen
+   tienen alguna mezcla posible, cuáles dan los más fáciles, qué colores que faltan ya se pueden hacer y qué familias tienen
    alguno) se recalcula sólo cuando cambia lo descubierto. */
 const motor=crear(DATA);
 export const posible=id=>motor.posible(id,nodes), mezclas=id=>motor.mezclas(id,nodes), cadena=id=>motor.cadena(id,nodes), reconstruir=g=>motor.reconstruir(g,BASICS);
 let clave=-1,cache=null;
 export function ahora(){const k=st.ver;
- if(k!==clave){clave=k;cache={colores:new Set(order.filter(id=>motor.mezclas(id,nodes).ahora.length)),huecos:new Set(DATA.filter(d=>motor.posible(d.id,nodes)).map(d=>d.id))};
+ if(k!==clave){clave=k;cache={colores:new Set(order.filter(id=>motor.mezclas(id,nodes).ahora.length)),huecos:new Set(DATA.filter(d=>motor.posible(d.id,nodes)).map(d=>d.id)),faciles:motor.faciles(nodes)};
   cache.fams=new Set(DATA.filter(d=>cache.huecos.has(d.id)).map(d=>d.fam));}
  return cache;}
 

@@ -70,7 +70,7 @@ async function descargar(){const cv=await dibujarPoster();
  if(nativa)return compartir(cv);
  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob){toast('No se ha podido crear la imagen.');return;}
  const url=URL.createObjectURL(blob);
- if(enApp){const img=$('posterImg');if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);img.src=url;vista.hidden=false;return;}
+ if(enApp){const img=$('posterImg');if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);img.src=url;vista.hidden=false;$('posterCerrar').focus({preventScroll:true});return;}
  const a=document.createElement('a');a.href=url;a.download='chromalchemy-constelacion.png';document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),4000);}
 if(nativa)$('posterBtn').textContent='Compartir póster';
