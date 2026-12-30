@@ -13,6 +13,8 @@ export const VERSION='1.37';
 const NOVEDADES={
  '1.37':[
   '~ Si te atascas, la ayuda es más clara: tras varios fallos seguidos sólo se encienden unas pocas bolas, las de los colores más fáciles.',
+  '+ En «Gama», el muestrario: los 246 colores seguidos, para ver de un vistazo lo que te queda. También como póster.',
+  '~ En el móvil, las bolas ya no se quedan pegadas a los lados.',
   '+ En el ordenador se puede jugar entero con el teclado: cómo se hace, en Ajustes.',
  ],
  '1.36':[

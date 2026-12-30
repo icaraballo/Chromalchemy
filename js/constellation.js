@@ -68,10 +68,11 @@ export function step(dt){const S=st.S,cr=crowd(),f=dt*60,cx=st.W/2,cy=st.H/2,arr
   if(m0&&(m0===n||m0===q))k*=BY[n.id].fam===BY[q.id].fam?SIGUE_FAM:SIGUE_OTRA;
   n.vx-=ux*k;n.vy-=uy*k;q.vx+=ux*k*(m0===n?1:.4);q.vy+=uy*k*(m0===n?1:.4);}}
  const damp=Math.pow(.86,f);
- const g=.00144/cr,R=Math.min(st.W,st.H)*.34,m=36*S;
+ const g=.00144/cr,R=Math.min(st.W,st.H)*.34,m=Math.max(36*S,56);
  for(const n of arr){const[ang,rf]=ZONA[BY[n.id].fam],a=ang*Math.PI/180;
   n.vx+=(cx+Math.cos(a)*R*rf-n.x)*g*f;n.vy+=(cy+Math.sin(a)*R*rf-n.y)*g*f;
-  // Bordes blandos: cerca del borde, un empujón hacia dentro (el clamp de abajo queda de tope).
+  // Bordes blandos: cerca del borde, un empujón hacia dentro (el clamp de abajo queda de tope). Con un
+  // mínimo de 56 px: en el móvil 36*S eran 21,6, casi el tope de 20, y se pegaban a él en columna (CB-15).
   if(n.x<m)n.vx+=(m-n.x)*.03*f;if(n.x>st.W-m)n.vx-=(n.x-st.W+m)*.03*f;if(n.y<m)n.vy+=(m-n.y)*.03*f;if(n.y>st.H-m)n.vy-=(n.y-st.H+m)*.03*f;
   n.vx*=damp;n.vy*=damp;
   if(quieta(n)){n.vx=n.vy=0;continue;}

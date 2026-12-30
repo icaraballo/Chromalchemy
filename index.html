@@ -43,6 +43,7 @@
   "./js/gesto.js": "./js/gesto.js?v=1.37",
   "./js/lore.js": "./js/lore.js?v=1.37",
   "./js/main.js": "./js/main.js?v=1.37",
+  "./js/muestrario.js": "./js/muestrario.js?v=1.37",
   "./js/novedades.js": "./js/novedades.js?v=1.37",
   "./js/opinion.js": "./js/opinion.js?v=1.37",
   "./js/palette.js": "./js/palette.js?v=1.37",
@@ -120,12 +121,15 @@
         <button type="button" class="x" id="wheelClose" aria-label="Cerrar gama">×</button>
         <div style="min-width:0">
           <h2 id="wheelTitulo">Gama cromática</h2>
-          <p class="sub">Cada hueco es un color que aún no has sacado, colocado en su tono. Por el sitio sabes por dónde buscar, pero no qué es.</p>
+          <!-- Dos vistas de lo mismo (v1.37): la rueda y el muestrario (muestrario.js). El texto lo pone wheel.js. -->
+          <div class="gama-vistas" role="group" aria-label="Cómo verla"><button type="button" id="verRueda" aria-pressed="true">Rueda</button><button type="button" id="verMuestrario" aria-pressed="false">Muestrario</button></div>
+          <p class="sub" id="wheelSub"></p>
           <svg class="wheel-svg" id="wheelSvg" viewBox="-170 -170 340 340" role="group" aria-label="Rueda de colores descubiertos y pendientes. Muévete con las flechas"></svg>
+          <div class="muestrario" id="muestrario" role="group" aria-label="Muestrario de los 246 colores. Muévete con las flechas" hidden></div>
         </div>
         <div class="famlist" id="famList"></div>
         <!-- El póster de la constelación (T-20, v1.20): se dibuja y se descarga aquí mismo (poster.js). -->
-        <button type="button" class="poster-btn" id="posterBtn">Descargar póster</button>
+        <button type="button" class="poster-btn" id="posterBtn"><span id="posterQue">Descargar póster</span> <span id="posterDe">de la constelación</span></button>
       </div>
     </section>
   </main>

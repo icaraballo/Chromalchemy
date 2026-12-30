@@ -3,6 +3,7 @@
 import {DATA,FAMS,BY} from './data.js';
 import {nodes,order} from './state.js';
 import {openLore,enfocarFicha} from './lore.js';
+import {renderMuestrario} from './muestrario.js';
 import {hsl,clamp,esc,$} from './utils.js';
 
 export const wheel=$('wheel');
@@ -28,16 +29,29 @@ function renderWheel(){if(!WPOS)layoutWheel();const svg=$('wheelSvg');let h='';
  svg.innerHTML=h;
  $('famList').innerHTML=FAMS.map(([fid,fn,fc])=>{const all=DATA.filter(d=>d.fam===fid);const got=all.filter(d=>nodes.has(d.id)).length;return`<div class="famrow" style="--fam:${fc}"><i></i><span>${fn}</span><span>${got}/${all.length}</span></div>`;}).join('')+
   `<div class="famrow" style="margin-top:6px;padding-top:8px;border-top:1px solid var(--line)"><span></span><span><b>Total</b></span><span>${order.length}/${DATA.length}</span></div>`;}
-$('openWheel').onclick=()=>{renderWheel();wheel.hidden=false;$('wheelClose').focus({preventScroll:true});};
+/* ---------- Las dos vistas: la rueda y el muestrario (v1.37) ----------
+   Se recuerda la última. El póster sale de la que se está viendo (poster.js). */
+const CLAVE='chromalchemy-gama';
+let vista='rueda';try{if(localStorage.getItem(CLAVE)==='muestrario')vista='muestrario';}catch{}
+export const vistaGama=()=>vista;
+const TEXTO={rueda:'Cada hueco es un color que aún no has sacado, colocado en su tono. Por el sitio sabes por dónde buscar, pero no qué es.',
+ muestrario:'Los 246 seguidos, por familias. Cada hueco es un color que te falta, con el borde del color de su familia.'};
+function ver(v){vista=v;const m=v==='muestrario';
+ for(const[id,on]of[['verRueda',!m],['verMuestrario',m]])$(id).setAttribute('aria-pressed',on);
+ $('wheelSvg').toggleAttribute('hidden',m);$('muestrario').hidden=!m;$('wheelSub').textContent=TEXTO[v];
+ $('posterDe').textContent=m?'del muestrario':'de la constelación';}
+for(const[id,v]of[['verRueda','rueda'],['verMuestrario','muestrario']])$(id).onclick=()=>{ver(v);try{localStorage.setItem(CLAVE,v);}catch{}};
+$('openWheel').onclick=()=>{renderWheel();renderMuestrario();ver(vista);wheel.hidden=false;$('wheelClose').focus({preventScroll:true});};
 export function closeWheel(){if(wheel.hidden)return;const dentro=wheel.contains(document.activeElement);wheel.hidden=true;if(dentro)$('openWheel').focus({preventScroll:true});}
 $('wheelClose').onclick=closeWheel;
 function ficha(id,teclado){wheel.hidden=true;openLore(id);if(teclado)enfocarFicha(()=>$('openWheel'));}
 // La flecha lleva al color descubierto más cercano en esa dirección (cuenta doble lo que se desvía).
 const FLECHAS={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
-$('wheelSvg').addEventListener('keydown',e=>{const c=e.target.closest('circle.d');if(!c)return;
+const centro=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2];};
+wheel.addEventListener('keydown',e=>{const c=e.target.closest('[data-id]');if(!c)return;
  if(e.key==='Enter'||e.key===' '){e.preventDefault();ficha(c.dataset.id,true);return;}
- const f=FLECHAS[e.key];if(!f)return;e.preventDefault();const a=WPOS[c.dataset.id];let mejor=null,m=1e9;
- for(const id of order){const b=WPOS[id],dx=b.x-a.x,dy=b.y-a.y,av=dx*f[0]+dy*f[1],des=Math.abs(dx*f[1])+Math.abs(dy*f[0]);
-  if(id===c.dataset.id||av<=0||des>av*1.5)continue;const v=av+des*2;if(v<m){m=v;mejor=id;}}
- if(!mejor)return;const s=$('wheelSvg').querySelector(`[data-id="${mejor}"]`);c.setAttribute('tabindex','-1');s.setAttribute('tabindex','0');s.focus();});
-wheel.addEventListener('click',e=>{if(e.target===wheel){closeWheel();return;}const c=e.target.closest('circle.d');if(c)ficha(c.dataset.id);});
+ const f=FLECHAS[e.key];if(!f)return;e.preventDefault();const a=centro(c);let mejor=null,m=1e9;
+ for(const s of c.parentElement.querySelectorAll('[data-id]')){if(s===c)continue;const b=centro(s),dx=b[0]-a[0],dy=b[1]-a[1],av=dx*f[0]+dy*f[1],des=Math.abs(dx*f[1])+Math.abs(dy*f[0]);
+  if(av<=.5||des>av*1.5)continue;const v=av+des*2;if(v<m){m=v;mejor=s;}}
+ if(!mejor)return;c.setAttribute('tabindex','-1');mejor.setAttribute('tabindex','0');mejor.focus();});
+wheel.addEventListener('click',e=>{if(e.target===wheel){closeWheel();return;}const c=e.target.closest('[data-id]');if(c)ficha(c.dataset.id);});
