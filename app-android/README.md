@@ -18,7 +18,7 @@ Necesita Java 21 y el Android SDK (plataforma 36). La clave de firma vive fuera 
 - `copiar-web.mjs`: copia a `www/` lo que carga el juego (sin capturas, tarjeta, tests ni herramientas).
 - `construir.mjs`: copia, sincroniza y fabrica.
 - `iconos/dibujar.mjs`: dibuja los originales del icono en `assets/`; los tamaños los saca
-  `npx capacitor-assets generate --android`.
+  `npx -p @capacitor/assets@4.0.0 capacitor-assets generate --android` (no está en `package.json` a propósito).
 
 Plugins de Capacitor que usa el juego (los llama `window.Capacitor.Plugins`, sin importarlos):
 `App` para el botón «atrás» de Android (`js/atras.js`), `Haptics` para vibrar al coger una bola

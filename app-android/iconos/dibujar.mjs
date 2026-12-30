@@ -1,5 +1,6 @@
 // Dibuja los originales del icono y la pantalla de arranque (la constelación de img/icono.svg)
-// y los guarda en ../assets/, de donde `npx @capacitor/assets generate --android` saca todos los tamaños.
+// y los guarda en ../assets/, de donde salen los tamaños con (desde app-android/; no está en package.json a propósito):
+//   npx -p @capacitor/assets@4.0.0 capacitor-assets generate --android
 // Uso: node iconos/dibujar.mjs  (necesita Chrome; ruta en CHROME o la de Windows por defecto)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
